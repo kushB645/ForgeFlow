@@ -1,15 +1,38 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { FiMenu, FiX, FiArrowRight } from "react-icons/fi";
+import { FiMenu, FiX, FiArrowRight, FiMoon, FiSun } from "react-icons/fi";
 import { HiSparkles } from "react-icons/hi";
 import logo from "../../assets/logo.png";
 
-const PublicNavbar = () => {
+const ThemeToggle = ({ theme, onToggleTheme, compact = false, className = "" }) => {
+  if (!onToggleTheme) return null;
+
+  const targetTheme = theme === "dark" ? "light" : "dark";
+  const Icon = theme === "dark" ? FiSun : FiMoon;
+
+  return (
+    <button
+      type="button"
+      onClick={onToggleTheme}
+      className={`inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 border border-[color:var(--ff-border-color)] bg-[var(--ff-surface-raised)] text-xs font-semibold text-[color:var(--ff-fg)] hover:border-[#e34a4f] hover:bg-[#e34a4f]/10 hover:text-[#e34a4f] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#e34a4f] motion-safe:transition-colors motion-safe:duration-200 ${compact ? "w-10 rounded-[0.65rem]" : "rounded-xl px-3"} ${className}`}
+      aria-label={`Switch to ${targetTheme} theme`}
+      title={`Switch to ${targetTheme} theme`}
+    >
+      <Icon className="size-4 text-[#e34a4f]" aria-hidden="true" />
+      <span className={compact ? "sr-only" : ""}>{theme === "dark" ? "Light" : "Dark"}</span>
+    </button>
+  );
+};
+
+const PublicNavbar = ({ theme = "dark", onToggleTheme, landing = false }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
-  const navLinks = [
+  const navLinks = landing ? [
+    { label: "See the post", path: "/#project-film", isHash: true },
+    { label: "How it works", path: "/how-it-works" },
+  ] : [
     { label: "Features", path: "/#features", isHash: true },
     { label: "How It Works", path: "/how-it-works" },
     { label: "Why ForgeFlow", path: "/why" },
@@ -24,9 +47,10 @@ const PublicNavbar = () => {
       if (location.pathname !== "/") {
         navigate(link.path);
       } else {
-        const el = document.getElementById("features");
+        const el = document.getElementById(link.path.slice(link.path.indexOf("#") + 1));
         if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
+          const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          el.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth" });
         }
       }
     }
@@ -38,19 +62,19 @@ const PublicNavbar = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-slate-800/80 bg-[#080D18]/80 backdrop-blur-xl transition-all duration-300">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
+    <header className={`fixed top-3 left-3 right-3 z-50 rounded-2xl border shadow-[0_16px_48px_#0005] backdrop-blur-xl motion-safe:animate-[ff-nav-enter_650ms_cubic-bezier(.2,.8,.2,1)_both] sm:top-5 sm:left-6 sm:right-6 ${landing ? "border-[color:var(--ff-border-color)] bg-[var(--ff-bg)]/70" : "border-slate-800/80 bg-[var(--ff-surface)]/80 transition-all duration-300"}`}>
+      <div className={`mx-auto flex h-16 items-center justify-between px-4 sm:h-18 sm:px-6 ${landing ? "max-w-[90rem] sm:px-9 lg:px-14" : "max-w-7xl sm:px-8"}`}>
         {/* Brand Logo */}
         <Link
           to="/"
-          className="group flex items-center gap-3 transition-transform duration-200 hover:scale-[1.02]"
+          className="group flex items-center gap-3 max-[380px]:gap-1 transition-transform duration-200 hover:scale-[1.02]"
         >
           <img
             src={logo}
             alt="ForgeFlow Logo"
-            className="h-10 w-10 sm:h-11 sm:w-11 object-contain drop-shadow-[0_2px_10px_rgba(34,211,238,0.25)] transition-transform duration-200 group-hover:scale-105"
+            className="ff-theme-brand-mark h-10 w-10 sm:h-11 sm:w-11 object-contain drop-shadow-[0_2px_10px_rgba(227,74,79,0.25)] transition-transform duration-200 group-hover:scale-105"
           />
-          <span className="text-2xl font-bold tracking-tight text-white">
+          <span className="text-2xl max-[380px]:text-base font-bold tracking-tight text-white">
             Forge<span className="text-cyan-400">Flow</span>
           </span>
         </Link>
@@ -92,6 +116,7 @@ const PublicNavbar = () => {
 
         {/* Desktop Actions */}
         <div className="hidden items-center gap-3 sm:flex">
+          <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
           <Link
             to="/login"
             className="rounded-xl px-4 py-2 text-sm font-medium text-slate-300 transition-all hover:text-white hover:bg-slate-800/50"
@@ -100,15 +125,21 @@ const PublicNavbar = () => {
           </Link>
           <Link
             to="/register"
-            className="relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_0_20px_rgba(34,211,238,0.25)] transition-all duration-300 hover:shadow-[0_0_25px_rgba(34,211,238,0.45)] hover:from-cyan-300 hover:to-cyan-200 active:scale-[0.98]"
+            className={landing ? "inline-flex items-center justify-center rounded-lg bg-[#ed5056] px-5 py-2.5 text-sm font-bold text-[#191b1e] transition-colors hover:bg-[#fb7176]" : "relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_0_20px_rgba(227,74,79,0.25)] transition-all duration-300 hover:shadow-[0_0_25px_rgba(227,74,79,0.45)] hover:from-cyan-300 hover:to-cyan-200 active:scale-[0.98]"}
           >
-            <HiSparkles className="text-slate-900" />
-            <span>Get Started Free</span>
+            {!landing && <HiSparkles className="text-slate-900" />}
+            <span>{landing ? "Get started" : "Get Started Free"}</span>
           </Link>
         </div>
 
         {/* Mobile Hamburger Button */}
         <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle
+            theme={theme}
+            onToggleTheme={onToggleTheme}
+            compact
+            className="sm:hidden"
+          />
           <Link
             to="/register"
             className="rounded-lg bg-cyan-400 px-3.5 py-1.5 text-xs font-semibold text-slate-950 sm:hidden"
@@ -120,6 +151,7 @@ const PublicNavbar = () => {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="rounded-xl border border-slate-800 bg-slate-900/80 p-2.5 text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-400"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <FiX size={22} /> : <FiMenu size={22} />}
           </button>
@@ -128,7 +160,7 @@ const PublicNavbar = () => {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="border-b border-slate-800 bg-[#0B1220]/95 px-6 py-6 backdrop-blur-2xl lg:hidden animate-fade">
+        <div className="border-b border-slate-800 bg-[var(--ff-surface)]/95 px-6 py-6 backdrop-blur-2xl lg:hidden animate-fade">
           <div className="flex flex-col space-y-2">
             {navLinks.map((link) => {
               if (link.isHash) {
@@ -179,8 +211,8 @@ const PublicNavbar = () => {
               onClick={() => setMobileMenuOpen(false)}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 py-3 text-center text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:bg-cyan-300"
             >
-              <HiSparkles />
-              <span>Get Started Free</span>
+              {!landing && <HiSparkles />}
+              <span>{landing ? "Get started" : "Get Started Free"}</span>
             </Link>
           </div>
         </div>

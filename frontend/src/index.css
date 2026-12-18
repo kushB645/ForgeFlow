@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+html, body, #root {
+  min-width: 100%;
+  background-color: #25272a;
+}
+
+
+@layer utilities {
+  html[data-ff-ink-transition]::view-transition-old(root),
+  html[data-ff-ink-transition]::view-transition-new(root) {
+    @apply animate-none mix-blend-normal;
+  }
+}
+
 .scrollbar-hide::-webkit-scrollbar {
   width: 0;
   height: 0;
@@ -26,3 +39,124 @@
   animation: fade 0.25s ease;
 }
 
+.ff-landing-theme {
+  --ff-bg: #25272a;
+  --ff-surface: #202225;
+  --ff-surface-raised: #2c2f33;
+  --ff-surface-inset: #34373c;
+  --ff-fg: #f1f2f4;
+  --ff-fg-muted: #a9afb8;
+  --ff-scene-glow: #49474b;
+  --ff-scene-edge: #191b1e;
+  --ff-accent-text: #ff8186;
+  --ff-linkedin: #85b9ee;
+  --ff-border-color: rgba(231, 233, 237, 0.14);
+  color-scheme: dark;
+  --color-slate-50: #f1f2f4;
+  --color-slate-100: #e7e9ed;
+  --color-slate-200: #d8dbe0;
+  --color-slate-300: #c4c8cf;
+  --color-slate-400: #a9afb8;
+  --color-slate-500: #858c96;
+  --color-slate-600: #69717b;
+  --color-slate-700: #4b5057;
+  --color-slate-800: #35393e;
+  --color-slate-900: #292c30;
+  --color-slate-950: #1c1e21;
+  --color-white: #f1f2f4;
+  --color-cyan-200: #f3a4a5;
+  --color-cyan-300: #ed777a;
+  --color-cyan-400: #e34a4f;
+  --color-cyan-500: #d73d43;
+  --color-cyan-600: #bd343a;
+  --color-cyan-700: #962c32;
+  --color-cyan-800: #68262b;
+  --color-cyan-900: #452024;
+  --color-cyan-950: #321b1e;
+  --color-teal-300: #d0d4da;
+  --color-violet-300: #d3d6dc;
+  --color-violet-400: #bec3cb;
+  --color-violet-500: #a6acb5;
+  --color-violet-600: #888f99;
+  --color-violet-700: #666d76;
+  --color-violet-950: #2c2f33;
+  background-color: var(--ff-bg);
+  color: var(--ff-fg);
+}
+
+.ff-landing-theme .ff-theme-brand-mark {
+  filter: grayscale(1) brightness(1.3) drop-shadow(0 2px 10px rgba(227, 74, 79, 0.18));
+}
+
+.ff-landing-theme[data-theme="light"] {
+  --ff-bg: #e7e9ed;
+  --ff-surface: #dce0e5;
+  --ff-surface-raised: #f2f3f5;
+  --ff-surface-inset: #d1d5db;
+  --ff-fg: #292c30;
+  --ff-fg-muted: #59616b;
+  --ff-scene-glow: #f7f8fa;
+  --ff-scene-edge: #cbd0d7;
+  --ff-accent-text: #a82930;
+  --ff-linkedin: #1b609c;
+  --ff-border-color: rgba(41, 44, 48, 0.14);
+  color-scheme: light;
+  --color-slate-50: #f8f9fa;
+  --color-slate-100: #eef0f3;
+  --color-slate-200: #dfe2e7;
+  --color-slate-300: #69717b;
+  --color-slate-400: #535b65;
+  --color-slate-500: #707780;
+  --color-slate-600: #555d67;
+  --color-slate-700: #414850;
+  --color-slate-800: #30363d;
+  --color-slate-900: #25292e;
+  --color-slate-950: #191c20;
+  --color-white: #292c30;
+  --color-teal-300: #aeb4bd;
+  --color-violet-300: #aeb4bd;
+  --color-violet-400: #8d949e;
+  --color-violet-500: #7d858f;
+  --color-violet-600: #666e78;
+  --color-violet-700: #515963;
+  background-color: var(--ff-bg);
+  color: var(--ff-fg);
+}
+
+.ff-landing-theme[data-theme="light"] .text-white {
+  color: var(--ff-fg) !important;
+}
+
+.ff-landing-theme[data-theme="light"] .bg-white {
+  background-color: #f7f8fa !important;
+}
+
+.ff-landing-theme[data-theme="light"] .bg-gradient-to-tr.text-white,
+.ff-landing-theme[data-theme="light"] .bg-blue-600.text-white {
+  color: #fff !important;
+}
+
+.ff-landing-theme[data-theme="light"] [class*="bg-slate-950"] {
+  background-color: var(--ff-surface-inset) !important;
+}
+
+.ff-landing-theme[data-theme="light"] [class*="bg-slate-900"] {
+  background-color: var(--ff-surface-raised) !important;
+}
+
+.ff-landing-theme[data-theme="light"] [class*="bg-slate-800"] {
+  background-color: var(--ff-surface) !important;
+}
+
+.ff-landing-theme[data-theme="light"] [class*="bg-slate-700"] {
+  background-color: #d1d5db !important;
+}
+
+.ff-landing-theme[data-theme="light"] [class*="border-slate-800"],
+.ff-landing-theme[data-theme="light"] [class*="border-slate-700"] {
+  border-color: var(--ff-border-color) !important;
+}
+
+
+@keyframes ff-nav-enter { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ff-footer-enter { from { opacity: .55; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }

@@ -85,7 +85,7 @@ const MagneticIcon = ({ href, label, children }) => {
         bg-slate-800/60 backdrop-blur-sm text-slate-400
         transition-colors duration-200
         hover:border-cyan-400/50 hover:text-cyan-400
-        hover:shadow-[0_0_18px_rgba(34,211,238,0.3)]
+        hover:shadow-[0_0_18px_rgba(227,74,79,0.3)]
         cursor-pointer
       "
     >
@@ -201,7 +201,7 @@ const PublicFooter = () => {
           className="absolute inset-x-0 top-0 h-px"
           style={{
             background:
-              "linear-gradient(90deg, transparent, rgba(34,211,238,0.6), rgba(139,92,246,0.4), transparent)",
+              "linear-gradient(90deg, transparent, rgba(227,74,79,0.6), rgba(194,200,208,0.4), transparent)",
           }}
           animate={{ x: ["-100%", "100%"] }}
           transition={{ duration: 4, repeat: Infinity, ease: "linear", repeatDelay: 3 }}
@@ -215,7 +215,7 @@ const PublicFooter = () => {
           className="pointer-events-none absolute inset-0 opacity-[0.022]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(34,211,238,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.5) 1px, transparent 1px)",
+              "linear-gradient(rgba(227,74,79,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(227,74,79,0.5) 1px, transparent 1px)",
             backgroundSize: "44px 44px",
           }}
         />
@@ -247,7 +247,7 @@ const PublicFooter = () => {
                   <img
                     src={logo}
                     alt="ForgeFlow Logo"
-                    className="relative h-11 w-11 object-contain drop-shadow-[0_2px_14px_rgba(34,211,238,0.4)]"
+                    className="ff-theme-brand-mark relative h-11 w-11 object-contain drop-shadow-[0_2px_14px_rgba(227,74,79,0.4)]"
                   />
                 </motion.div>
                 <span className="text-2xl font-bold tracking-tight text-white">
@@ -351,14 +351,14 @@ const PublicFooter = () => {
                     />
                     <motion.button
                       type="submit"
-                      whileHover={{ scale: 1.04, boxShadow: "0 0 32px rgba(34,211,238,0.5)" }}
+                      whileHover={{ scale: 1.04, boxShadow: "0 0 32px rgba(227,74,79,0.5)" }}
                       whileTap={{ scale: 0.96 }}
                       transition={{ type: "spring", stiffness: 350, damping: 20 }}
                       className="
                         inline-flex items-center justify-center gap-2
                         rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-300
                         px-6 py-3 text-sm font-bold text-slate-950
-                        shadow-[0_0_20px_rgba(34,211,238,0.28)]
+                        shadow-[0_0_20px_rgba(227,74,79,0.28)]
                         whitespace-nowrap cursor-pointer
                       "
                     >
