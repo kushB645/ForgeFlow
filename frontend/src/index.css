@@ -173,3 +173,20 @@ html, body, #root {
 .public-inner-page input:focus,
 .public-inner-page textarea:focus,
 .public-inner-page select:focus { border-color: #e34a4f; outline-color: #e34a4f; }
+/* Keep status colors legible on the silver workspace. */
+.ff-workspace[data-theme="light"] {
+  --color-emerald-400: #126348;
+  --color-green-400: #126348;
+  --color-amber-400: #805000;
+  --color-yellow-400: #805000;
+  --color-slate-300: #424951;
+}
+.ff-workspace :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ff-accent-text);
+  outline-offset: 2px;
+}
+.ff-workspace main > :is(section, div) {
+  max-width: 90rem;
+  margin-inline: auto;
+}
+.ff-workspace button:enabled { cursor: pointer; }

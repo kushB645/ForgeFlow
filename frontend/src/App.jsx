@@ -1,3 +1,6 @@
+import usePublicTheme from "./pages/LandingPage/usePublicTheme";
+import { ThemeToggle } from "./components/Navigation/PublicNavbar";
+import { FiMenu } from "react-icons/fi";
 import AboutPage from "./pages/About/AboutPage";
 import WhyForgeFlowPage from "./pages/WhyForgeFlow/WhyForgeFlowPage";
 import { useState } from "react";
@@ -26,7 +29,7 @@ import { Toaster } from "react-hot-toast";
 function App() {
   const location = useLocation();
 
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+
 
   const publicRoutes = [
     "/",
@@ -43,41 +46,46 @@ function App() {
   ];
 
   const hideSidebar = publicRoutes.includes(location.pathname);
+  return <AppShell key={hideSidebar ? "public" : "workspace"} hideSidebar={hideSidebar} />;
+}
+
+function AppShell({ hideSidebar }) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { theme, toggleTheme } = usePublicTheme();
 
   return (
-    <div className="min-h-screen bg-[#0B1220]">
+    <div className={hideSidebar ? "min-h-screen" : "ff-landing-theme ff-workspace min-h-screen"} data-theme={hideSidebar ? undefined : theme}>
       <ScrollToTop />
       <Toaster
         position="top-right"
         toastOptions={{
           duration: 3000,
           style: {
-            background: "#101827",
-            color: "#fff",
-            border: "1px solid #1e293b",
+            background: "var(--ff-surface, #202225)",
+            color: "var(--ff-fg, #fff)",
+            border: "1px solid var(--ff-border-color, #444)",
           },
         }}
       />
       
       {!hideSidebar && (
-        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+        <Sidebar theme={theme} onToggleTheme={toggleTheme} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       )}
 
       <main
         className={
           hideSidebar
             ? "min-h-screen"
-            : "min-h-screen overflow-y-auto px-4 py-6 sm:px-6 sm:py-8 lg:ml-64 lg:px-8 lg:py-8"
+            : "min-h-screen min-w-0 px-4 py-5 sm:px-6 lg:ml-64 lg:px-9 lg:py-9"
         }
       >
         {!hideSidebar && (
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(true)}
-            className="mb-6 rounded-xl border border-slate-800 bg-[#101827] p-3 text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-400 lg:hidden"
-          >
-            ☰
-          </button>
+          <div className="mb-6 flex items-center justify-between lg:hidden">
+            <button type="button" onClick={() => setSidebarOpen(true)} aria-label="Open navigation" className="flex items-center gap-3 py-2 text-xl font-bold tracking-tight">
+              <FiMenu /><span>Forge<span className="text-[var(--ff-accent-text)]">Flow</span></span>
+            </button>
+            <ThemeToggle theme={theme} onToggleTheme={toggleTheme} />
+          </div>
         )}
         <Routes>
           <Route path="/" element={<LandingPage />} />

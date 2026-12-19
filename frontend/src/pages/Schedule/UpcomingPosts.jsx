@@ -13,16 +13,16 @@ const UpcomingPosts = () => {
   const fetchScheduledPosts = async () => {
     try {
       const data = await getScheduledPosts();
-      setPosts(data.posts);
+      setPosts(data.posts.filter(post => post.status === "scheduled" && post.scheduledAt && Number.isFinite(Date.parse(post.scheduledAt))));
     } catch (error) {
       console.log(error);
     }
   };
 
   return (
-    <div className="flex h-[500px] flex-col rounded-2xl border border-slate-800 bg-[#101827] sm:h-[600px] lg:h-[700px]">
+    <div className="flex h-[500px] flex-col rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] sm:h-[600px] lg:h-[700px]">
       {/* Header */}
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 px-4 py-4 sm:px-5 sm:py-5 lg:px-6">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--ff-border-color)] px-4 py-4 sm:px-5 sm:py-5 lg:px-6">
         <div className="min-w-0">
           <h2 className="truncate text-xl font-bold text-white sm:text-2xl">
             Upcoming Posts
@@ -33,7 +33,7 @@ const UpcomingPosts = () => {
           </p>
         </div>
 
-        <button className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-cyan-400 transition hover:text-cyan-300 sm:gap-2 sm:text-sm">
+        <button className="flex shrink-0 items-center gap-1.5 text-xs font-medium text-[var(--ff-accent-text)] transition hover:text-[var(--ff-accent-text)] sm:gap-2 sm:text-sm">
           <span>View All</span>
           <FiArrowRight />
         </button>
@@ -46,7 +46,7 @@ const UpcomingPosts = () => {
             <div>
               <p className="text-sm text-slate-400">No upcoming posts</p>
 
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-[var(--ff-fg-muted)]">
                 Your scheduled posts will appear here.
               </p>
             </div>

@@ -15,7 +15,7 @@ import {
 
 import StatCard from "../../components/Card/StatCard";
 import { useNavigate } from "react-router-dom";
-import { HiSparkles, HiOutlinePencilSquare } from "react-icons/hi2";
+import { HiOutlineDocumentText, HiOutlinePencilSquare } from "react-icons/hi2";
 
 const Workspace = () => {
   const navigate = useNavigate();
@@ -63,73 +63,65 @@ const Workspace = () => {
   }
 
   return (
-    <div className="space-y-10">
-      {/* Hero */}
-      <section>
-        <h1 className="py-4 text-center text-5xl font-bold text-white">
-          Turn your ideas into{" "}
-          <span className="bg-gradient-to-r from-purple-200 via-cyan-400 to-green-400 bg-clip-text text-transparent">
-            content
-          </span>
-        </h1>
-
-        <p className="mx-auto mt-6 max-w-3xl text-center text-xl text-slate-400">
-          The high-performance command center for elite creators. Harness AI
-          precision or craft every pixel manually.
-        </p>
+    <div className="space-y-6">
+      <section className="relative isolate flex min-h-44 items-center overflow-hidden rounded-3xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] px-6 py-8 sm:px-9">
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(var(--ff-border-color)_1px,transparent_1px)] bg-[size:16px_16px] [mask-image:linear-gradient(to_left,black,transparent)]" />
+        <div>
+          <p className="mb-3 font-mono text-xs uppercase tracking-[.22em] text-[var(--ff-accent-text)]">ForgeFlow / Workspace</p>
+          <h1 className="text-4xl font-semibold leading-tight tracking-[-.055em] sm:text-5xl">Your writing <em className="font-serif font-normal text-[var(--ff-accent-text)]">desk.</em></h1>
+        </div>
+        <img src="/story/typewriter.png" alt="" className="absolute right-[4%] top-2 -z-10 hidden w-[32%] max-w-60 -rotate-6 drop-shadow-xl md:block" />
       </section>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         <StatCard title="Total Posts" value={stats.totalPosts} />
         <StatCard title="Drafts" value={stats.draft} />
         <StatCard title="Scheduled" value={stats.scheduled} />
         <StatCard title="Published" value={stats.published} />
         <StatCard title="Failed" value={stats.failed} />
       </div>
-      ;{/* Quick Actions */}
-      <section className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-        <div className="flex flex-col border border-slate-600 rounded-2xl bg-slate-900 backdrop-blur-2xl p-8">
-          <div className="h-16 w-16 mt-4 mb-2 rounded-lg bg-slate-800 flex items-center justify-center">
-            <HiSparkles size={32} className=" text-indigo-500" />
+      {/* Quick Actions */}
+      <section className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+        <div className="flex flex-col rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-6">
+          <div className="h-11 w-11 mb-2 rounded-lg bg-[var(--ff-surface-inset)] flex items-center justify-center">
+            <HiOutlineDocumentText size={23} className=" text-[var(--ff-accent-text)]" />
           </div>
 
           <h2 className="my-2 text-xl font-semibold text-white">
-            Generate with AI
+            Draft from a topic
           </h2>
 
-          <p className="mb-4 mt-4 text-slate-400 text-lg">
-            Transform your ideas into professional LinkedIn posts, articles, and
-            content using ForgeFlow AI.
+          <p className="mb-3 text-slate-400">
+            Choose a topic and tone for an AI-assisted draft.
           </p>
 
           <button
             onClick={() => navigate("/new-post")}
-            className="flex items-center mt-3 gap-2 font-medium font-bold text-purple-200 hover:text-blue-400 cursor-pointer"
+            className="flex items-center mt-auto gap-2 font-semibold text-[var(--ff-accent-text)] hover:text-[var(--ff-accent-text)] cursor-pointer"
           >
-            Launch Engine <FiArrowRight size={20} />
+            Start a draft <FiArrowRight size={20} />
           </button>
         </div>
 
-        <div className="flex flex-col border border-slate-600 rounded-2xl bg-slate-900 backdrop-blur-2xl p-8">
-          <div className="h-16 w-16 mt-4 mb-2 rounded-lg bg-slate-800 flex items-center justify-center">
-            <HiOutlinePencilSquare size={32} className=" text-indigo-500" />
+        <div className="flex flex-col rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-6">
+          <div className="h-11 w-11 mb-2 rounded-lg bg-[var(--ff-surface-inset)] flex items-center justify-center">
+            <HiOutlinePencilSquare size={23} className=" text-[var(--ff-accent-text)]" />
           </div>
           <h2 className="my-2 text-xl font-semibold text-white">
-            Write Manually
+            Write from scratch
           </h2>
-          <p className="mb-4 mt-4 text-slate-400 text-lg">
-            A distraction-free editor built for creators who want complete
-            control over every word.
+          <p className="mb-3 text-slate-400">
+            Write, format and preview your own LinkedIn post.
           </p>
           <button
             onClick={() => navigate("/custom-post")}
-            className="flex items-center mt-3 gap-2 font-medium font-bold text-cyan-200 hover:text-blue-400 cursor-pointer"
+            className="flex items-center mt-auto gap-2 font-semibold text-[var(--ff-accent-text)] hover:text-[var(--ff-accent-text)] cursor-pointer"
           >
             Open Editor <FiArrowRight size={20} />
           </button>
         </div>
       </section>
       {/* Drafts + Schedule */}
-      <section className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Recent Drafts */}
 
         <div className="lg:col-span-2">
@@ -138,13 +130,13 @@ const Workspace = () => {
               <h2 className="text-2xl font-bold text-white">Recent Posts</h2>
 
               <p className="text-slate-400">
-                Continuity of your current workflows.
+                Your latest published posts.
               </p>
             </div>
 
             <button
               onClick={() => navigate("/content-library")}
-              className="text-indigo-300 hover:text-indigo-200 transition"
+              className="text-[var(--ff-accent-text)] hover:text-[var(--ff-accent-text)] transition"
             >
               View All
             </button>
@@ -152,14 +144,14 @@ const Workspace = () => {
 
           <div className="mt-6 space-y-5">
             {recentPosts.length === 0 ? (
-              <div className="rounded-2xl border border-slate-700/70 bg-[#101A2C] px-6 py-10 text-center">
+              <div className="rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] px-6 py-10 text-center">
                 <p className="text-slate-400">No published posts yet.</p>
               </div>
             ) : (
               recentPosts.map((post) => (
                 <div
                   key={post._id}
-                  className="group relative flex items-center rounded-2xl border border-slate-700/70 bg-[#101A2C] px-6 py-5 transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/40 hover:bg-[#131F34] hover:shadow-lg hover:shadow-indigo-500/10"
+                  className="group relative flex items-center rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] px-6 py-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#ed5056]/40 hover:bg-[var(--ff-surface-raised)] hover:shadow-lg hover:shadow-[#ed5056]/10"
                 >
                   {/* Image */}
                   {post.media?.[0]?.url ? (
@@ -169,13 +161,13 @@ const Workspace = () => {
                       className="h-20 w-20 shrink-0 rounded-2xl object-cover md:h-16 md:w-16 lg:h-20 lg:w-20"
                     />
                   ) : (
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-slate-800 text-xs text-slate-500 md:h-16 md:w-16 lg:h-20 lg:w-20">
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[var(--ff-surface-inset)] text-xs text-[var(--ff-fg-muted)] md:h-16 md:w-16 lg:h-20 lg:w-20">
                       No Image
                     </div>
                   )}
 
                   {/* Content */}
-                  <div className="ml-6 min-w-0 flex-1 md:ml-4 lg:ml-6">
+                  <div className="ml-4 min-w-0 flex-1 sm:pr-32">
                     <h3 className="pr-8 text-lg font-semibold leading-6 text-white lg:pr-0 lg:text-xl">
                       {post.content?.slice(0, 50)}
                       {post.content?.length > 50 ? "..." : ""}
@@ -204,7 +196,7 @@ const Workspace = () => {
                   {/* More */}
                   <button
                     onClick={() => navigate(`/new-post/${post._id}`)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-500 transition hover:bg-slate-700 hover:text-white"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 rounded-lg p-2 text-[var(--ff-fg-muted)] transition hover:bg-[var(--ff-surface-inset)] hover:text-white"
                   >
                     <FiMoreVertical size={18} />
                   </button>
@@ -230,18 +222,18 @@ const Workspace = () => {
 
             <button
               onClick={() => navigate("/schedule")}
-              className="group text-indigo-300 transition hover:text-indigo-200"
+              className="group text-[var(--ff-accent-text)] transition hover:text-[var(--ff-accent-text)]"
             >
               <FiCalendar
                 size={20}
-                className="text-slate-500 transition group-hover:text-indigo-200"
+                className="text-[var(--ff-fg-muted)] transition group-hover:text-[var(--ff-accent-text)]"
               />
             </button>
           </div>
 
           <div className="space-y-4">
             {upcomingPosts.length === 0 ? (
-              <div className="rounded-2xl border border-slate-700/60 bg-[#101A2C] p-5 text-center">
+              <div className="rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-5 text-center">
                 <p className="text-sm text-slate-400">No posts scheduled.</p>
               </div>
             ) : (
@@ -255,19 +247,19 @@ const Workspace = () => {
                     key={post._id}
                     className={`group rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 ${
                       index === 0
-                        ? "border border-slate-700/60 bg-[#1E293B] hover:border-violet-500/40"
+                        ? "border border-[var(--ff-border-color)] bg-[var(--ff-surface-raised)] hover:border-[#ed5056]/40"
                         : index === 1
-                          ? "border border-cyan-400/40 bg-[#101A2C] hover:border-cyan-400"
-                          : "border border-slate-700/60 bg-[#101A2C] hover:border-slate-500"
+                          ? "border border-[#ed5056]/40 bg-[var(--ff-surface)] hover:border-[#ed5056]"
+                          : "border border-[var(--ff-border-color)] bg-[var(--ff-surface)] hover:border-[var(--ff-border-color)]"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <span
                         className={`text-xs font-semibold uppercase tracking-widest ${
                           index === 0
-                            ? "text-violet-300"
+                            ? "text-[var(--ff-accent-text)]"
                             : index === 1
-                              ? "text-cyan-300"
+                              ? "text-[var(--ff-accent-text)]"
                               : "text-slate-400"
                         }`}
                       >
@@ -282,9 +274,9 @@ const Workspace = () => {
                       </span>
 
                       {index === 0 ? (
-                        <span className="text-violet-300">⚡</span>
+                        <span className="text-[var(--ff-accent-text)]">⚡</span>
                       ) : (
-                        <FiClock size={18} className="text-slate-500" />
+                        <FiClock size={18} className="text-[var(--ff-fg-muted)]" />
                       )}
                     </div>
 
@@ -311,10 +303,10 @@ const Workspace = () => {
       </section>
       {/* Analytics */}
       <section className="mt-14">
-        <div className="flex flex-col gap-6 rounded-2xl border border-slate-800 bg-[#101827] px-5 py-6 transition-all duration-300 hover:border-slate-600 hover:bg-[#121C2D] sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-6 rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] px-5 py-6 transition-all duration-300 hover:border-[var(--ff-border-color)] hover:bg-[var(--ff-surface-raised)] sm:px-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-center gap-4 sm:gap-6">
-            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-violet-500/10">
-              <FiArrowRight className="text-violet-300" size={24} />
+            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#ed5056]/10">
+              <FiArrowRight className="text-[var(--ff-accent-text)]" size={24} />
             </div>
 
             <div>
@@ -329,24 +321,24 @@ const Workspace = () => {
           </div>
 
           <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-start sm:gap-5">
-            <div className="rounded-xl bg-slate-800 px-4 py-3 text-center">
-              <p className="text-xs text-slate-500">Published</p>
+            <div className="rounded-xl bg-[var(--ff-surface-inset)] px-4 py-3 text-center">
+              <p className="text-xs text-[var(--ff-fg-muted)]">Published</p>
 
               <p className="text-lg font-semibold text-emerald-400 sm:text-xl">
                 {stats.published}
               </p>
             </div>
 
-            <div className="rounded-xl bg-slate-800 px-4 py-3 text-center">
-              <p className="text-xs text-slate-500">Scheduled</p>
+            <div className="rounded-xl bg-[var(--ff-surface-inset)] px-4 py-3 text-center">
+              <p className="text-xs text-[var(--ff-fg-muted)]">Scheduled</p>
 
-              <p className="text-xl font-semibold text-cyan-400">
+              <p className="text-xl font-semibold text-[var(--ff-accent-text)]">
                 {stats.scheduled}
               </p>
             </div>
 
-            <div className="rounded-xl bg-slate-800 px-4 py-3 text-center">
-              <p className="text-xs text-slate-500">Drafts</p>
+            <div className="rounded-xl bg-[var(--ff-surface-inset)] px-4 py-3 text-center">
+              <p className="text-xs text-[var(--ff-fg-muted)]">Drafts</p>
 
               <p className="text-xl font-semibold text-amber-400">
                 {stats.draft}

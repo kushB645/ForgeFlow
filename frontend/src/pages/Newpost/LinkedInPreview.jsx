@@ -22,9 +22,9 @@ const LinkedInPreview = ({ formData }) => {
   }, [formData.media]);
 
   return (
-    <section className="sticky top-24 rounded-2xl border border-slate-800 bg-[#101827] shadow-lg">
+    <section className="sticky top-24 rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] shadow-lg">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+      <div className="flex items-center justify-between border-b border-[var(--ff-border-color)] px-6 py-4">
         <div>
           <h2 className="text-lg font-semibold text-white">LinkedIn Preview</h2>
 
@@ -39,9 +39,9 @@ const LinkedInPreview = ({ formData }) => {
       </div>
 
       <div className="p-6">
-        <div className="overflow-hidden rounded-xl border border-slate-700 bg-[#0F172A]">
+        <div className="overflow-hidden rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]">
           {/* Profile */}
-          <div className="border-b border-slate-700 p-5">
+          <div className="border-b border-[var(--ff-border-color)] p-5">
             <div className="flex items-center gap-4">
               <img
                 src={user?.avatar}
@@ -58,7 +58,7 @@ const LinkedInPreview = ({ formData }) => {
                   @{user?.username || "username"}
                 </p>
 
-                <p className="text-xs text-slate-500">Just now • 🌍</p>
+                <p className="text-xs text-[var(--ff-fg-muted)]">Just now • 🌍</p>
               </div>
             </div>
           </div>
@@ -75,13 +75,13 @@ const LinkedInPreview = ({ formData }) => {
                   />
                 )}
 
-                <p className="whitespace-pre-wrap leading-7 text-slate-200">
+                <p className="whitespace-pre-wrap leading-7 text-[var(--ff-fg-muted)]">
                   {formData.content ||
                     "Your generated LinkedIn post will appear here..."}
                 </p>
 
                 {formData.hashtags?.length > 0 && (
-                  <p className="text-[#0A66C2]">
+                  <p className="text-[var(--ff-linkedin)]">
                     {formData.hashtags
                       .map((tag) => (tag.startsWith("#") ? tag : `#${tag}`))
                       .join(" ")}
@@ -92,21 +92,21 @@ const LinkedInPreview = ({ formData }) => {
           </div>
 
           {/* Footer */}
-          <div className="border-t border-slate-700">
+          <div className="border-t border-[var(--ff-border-color)]">
             <div className="grid grid-cols-4">
-              <button className="py-3 text-sm text-slate-400 hover:bg-slate-800">
+              <button className="py-3 text-sm text-slate-400 hover:bg-[var(--ff-surface-inset)]">
                 👍 Like
               </button>
 
-              <button className="py-3 text-sm text-slate-400 hover:bg-slate-800">
+              <button className="py-3 text-sm text-slate-400 hover:bg-[var(--ff-surface-inset)]">
                 💬 Comment
               </button>
 
-              <button className="py-3 text-sm text-slate-400 hover:bg-slate-800">
+              <button className="py-3 text-sm text-slate-400 hover:bg-[var(--ff-surface-inset)]">
                 🔄 Repost
               </button>
 
-              <button className="py-3 text-sm text-slate-400 hover:bg-slate-800">
+              <button className="py-3 text-sm text-slate-400 hover:bg-[var(--ff-surface-inset)]">
                 ✈ Send
               </button>
             </div>

@@ -30,24 +30,14 @@ const Schedule = () => {
       {/* Header */}
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
-          <span className="inline-flex rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-400 sm:px-4 sm:text-sm">
-            Content Planner
-          </span>
-
-          <h1 className="mt-4 text-3xl font-bold text-white sm:mt-5 sm:text-4xl lg:text-5xl">
-            Schedule
-          </h1>
-
-          <p className="mt-2 max-w-2xl text-sm text-slate-400 sm:mt-3 sm:text-base lg:text-lg">
-            Plan, organize, and manage your LinkedIn publishing calendar with
-            ease.
-          </p>
+          <h1 className="text-4xl font-semibold leading-tight tracking-[-.055em] sm:text-5xl">Post <em className="font-serif font-normal text-[var(--ff-accent-text)]">schedule.</em></h1>
+          <p className="mt-2 text-slate-400">Review upcoming posts and plan your publishing calendar.</p>
         </div>
 
         <button
           type="button"
           onClick={() => navigate("/new-post")}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90 sm:w-fit sm:px-6"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#ed5056] px-5 py-3 text-sm font-semibold text-[#191b1e] transition hover:opacity-90 sm:w-fit sm:px-6"
         >
           <FiPlus />
           Schedule New

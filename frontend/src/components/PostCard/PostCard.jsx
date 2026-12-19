@@ -9,9 +9,9 @@ import {
 
 const statusColor = {
   draft: "bg-yellow-500/10 text-yellow-400",
-  scheduled: "bg-cyan-500/10 text-cyan-400",
+  scheduled: "bg-[#ed5056]/10 text-[var(--ff-accent-text)]",
   published: "bg-green-500/10 text-green-400",
-  failed: "bg-red-500/10 text-red-400",
+  failed: "bg-red-500/10 text-[var(--ff-accent-text)]",
 };
 
 const formatDate = (date) => {
@@ -35,13 +35,13 @@ const PostCard = ({
   onCancelSchedule,
 }) => {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#101827] p-6 transition hover:border-cyan-500/30">
+    <div className="flex min-w-0 flex-col rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-6 transition hover:border-[#ed5056]/30">
       {/* Header */}
       <div className="flex items-center justify-between">
         <span
           className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${
             statusColor[post.status] ||
-            "bg-slate-700 text-slate-300"
+            "bg-[var(--ff-surface-inset)] text-slate-300"
           }`}
         >
           {post.status}
@@ -63,7 +63,7 @@ const PostCard = ({
 
       {/* Scheduled time */}
       {post.status === "scheduled" && (
-        <div className="mt-4 flex items-center gap-2 rounded-xl border border-cyan-500/20 bg-cyan-500/5 px-4 py-3 text-sm text-cyan-400">
+        <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#ed5056]/20 bg-[#ed5056]/5 px-4 py-3 text-sm text-[var(--ff-accent-text)]">
           <FiCalendar />
 
           <span>
@@ -74,7 +74,7 @@ const PostCard = ({
       )}
 
       {/* Content */}
-      <p className="mt-5 line-clamp-5 whitespace-pre-wrap text-slate-300">
+      <p className="mt-5 line-clamp-5 break-words whitespace-pre-wrap text-slate-300">
         {post.content}
       </p>
 
@@ -84,7 +84,7 @@ const PostCard = ({
           {post.hashtags.map((tag) => (
             <span
               key={tag}
-              className="rounded-lg bg-slate-800 px-3 py-1 text-xs text-cyan-400"
+              className="rounded-lg bg-[var(--ff-surface-inset)] px-3 py-1 text-xs text-[var(--ff-accent-text)]"
             >
               #{tag}
             </span>
@@ -102,13 +102,13 @@ const PostCard = ({
       )}
 
       {/* Footer */}
-      <div className="mt-6 flex items-center justify-end gap-3">
+      <div className="mt-auto flex flex-wrap items-center justify-end gap-3 pt-6">
         {post.status === "scheduled" ? (
           <>
             {/* Reschedule */}
             <button
               onClick={() => onReschedule(post)}
-              className="flex items-center gap-2 rounded-lg border border-cyan-500/20 px-3 py-2 text-sm text-cyan-400 transition hover:bg-cyan-500/10"
+              className="flex items-center gap-2 rounded-lg border border-[#ed5056]/20 px-3 py-2 text-sm text-[var(--ff-accent-text)] transition hover:bg-[#ed5056]/10"
             >
               <FiCalendar size={16} />
               Reschedule
@@ -117,7 +117,7 @@ const PostCard = ({
             {/* Cancel Schedule */}
             <button
               onClick={() => onCancelSchedule(post)}
-              className="flex items-center gap-2 rounded-lg border border-red-500/20 px-3 py-2 text-sm text-red-400 transition hover:bg-red-500/10"
+              className="flex items-center gap-2 rounded-lg border border-red-500/20 px-3 py-2 text-sm text-[var(--ff-accent-text)] transition hover:bg-red-500/10"
             >
               <FiXCircle size={16} />
               Cancel
@@ -128,7 +128,7 @@ const PostCard = ({
             {/* Edit */}
             <button
               onClick={() => onEdit(post)}
-              className="rounded-lg p-2 text-slate-400 transition hover:bg-cyan-500/10 hover:text-cyan-400"
+              className="rounded-lg p-2 text-slate-400 transition hover:bg-[#ed5056]/10 hover:text-[var(--ff-accent-text)]"
               title="Edit"
             >
               <FiEdit2 size={18} />
@@ -137,7 +137,7 @@ const PostCard = ({
             {/* Duplicate */}
             <button
               onClick={() => onDuplicate(post)}
-              className="rounded-lg p-2 text-slate-400 transition hover:bg-violet-500/10 hover:text-violet-400"
+              className="rounded-lg p-2 text-slate-400 transition hover:bg-[#ed5056]/10 hover:text-[var(--ff-accent-text)]"
               title="Duplicate"
             >
               <FiCopy size={18} />
@@ -146,7 +146,7 @@ const PostCard = ({
             {/* Delete */}
             <button
               onClick={() => onDelete(post._id)}
-              className="rounded-lg p-2 text-slate-400 transition hover:bg-red-500/10 hover:text-red-400"
+              className="rounded-lg p-2 text-slate-400 transition hover:bg-red-500/10 hover:text-[var(--ff-accent-text)]"
               title="Delete"
             >
               <FiTrash2 size={18} />

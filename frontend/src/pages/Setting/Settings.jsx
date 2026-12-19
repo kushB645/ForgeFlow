@@ -290,16 +290,8 @@ const Settings = () => {
     <section className="space-y-8">
       {/* Hero */}
       <div>
-        <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1 text-sm font-medium text-cyan-400">
-          Preferences
-        </span>
-
-        <h1 className="mt-5 text-5xl font-bold text-white">Settings</h1>
-
-        <p className="mt-3 max-w-2xl text-lg text-slate-400">
-          Manage your account, AI preferences, integrations and workspace
-          settings.
-        </p>
+        <h1 className="text-4xl font-semibold leading-tight tracking-[-.055em] sm:text-5xl">Account <em className="font-serif font-normal text-[var(--ff-accent-text)]">settings.</em></h1>
+          <p className="mt-2 text-slate-400">Manage your profile, LinkedIn connection and preferences.</p>
       </div>
 
       {/* Profile */}
@@ -375,14 +367,14 @@ const Settings = () => {
 
       {/* Danger Zone */}
       <div className="rounded-2xl border border-red-500/20 bg-red-500/5 p-6">
-        <h2 className="text-xl font-bold text-red-400">Danger Zone</h2>
+        <h2 className="text-xl font-bold text-[var(--ff-accent-text)]">Danger Zone</h2>
 
         <p className="mt-2 text-slate-400">These actions cannot be undone.</p>
 
         <div className="mt-6 flex gap-4">
           <button
             onClick={handleDeleteAllDrafts}
-            className="rounded-xl border border-red-500/30 px-5 py-3 text-red-400 transition hover:bg-red-500/10"
+            className="rounded-xl border border-red-500/30 px-5 py-3 text-[var(--ff-accent-text)] transition hover:bg-red-500/10"
           >
             Delete All Drafts
           </button>
@@ -392,7 +384,7 @@ const Settings = () => {
               setDeleteConfirmation("");
               setIsDeleteAccountOpen(true);
             }}
-            className="rounded-xl bg-red-600 px-5 py-3 font-semibold text-white transition hover:bg-red-500"
+            className="rounded-xl bg-red-600 px-5 py-3 font-semibold text-[#fff] transition hover:bg-red-500"
           >
             Delete Account
           </button>
@@ -400,7 +392,7 @@ const Settings = () => {
       </div>
       {isPasswordOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-[#101827] p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-6 shadow-2xl">
             {/* Header */}
             <div className="flex items-center justify-between">
               <div>
@@ -415,7 +407,7 @@ const Settings = () => {
 
               <button
                 onClick={() => setIsPasswordOpen(false)}
-                className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                className="rounded-lg p-2 text-slate-400 transition hover:bg-[var(--ff-surface-inset)] hover:text-white"
               >
                 <FiX size={20} />
               </button>
@@ -435,7 +427,7 @@ const Settings = () => {
                   value={passwordData.oldPassword}
                   onChange={handlePasswordChange}
                   placeholder="Enter current password"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none transition focus:border-cyan-500"
+                  className="w-full rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)] px-4 py-3 text-white outline-none transition focus:border-[#ed5056]"
                 />
               </div>
 
@@ -451,7 +443,7 @@ const Settings = () => {
                   value={passwordData.newPassword}
                   onChange={handlePasswordChange}
                   placeholder="Enter new password"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none transition focus:border-cyan-500"
+                  className="w-full rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)] px-4 py-3 text-white outline-none transition focus:border-[#ed5056]"
                 />
               </div>
 
@@ -467,7 +459,7 @@ const Settings = () => {
                   value={passwordData.confirmPassword}
                   onChange={handlePasswordChange}
                   placeholder="Confirm new password"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none transition focus:border-cyan-500"
+                  className="w-full rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)] px-4 py-3 text-white outline-none transition focus:border-[#ed5056]"
                 />
               </div>
 
@@ -476,7 +468,7 @@ const Settings = () => {
                 <button
                   type="button"
                   onClick={() => setIsPasswordOpen(false)}
-                  className="flex-1 rounded-xl border border-slate-700 px-4 py-3 font-semibold text-slate-300 transition hover:bg-slate-800"
+                  className="flex-1 rounded-xl border border-[var(--ff-border-color)] px-4 py-3 font-semibold text-slate-300 transition hover:bg-[var(--ff-surface-inset)]"
                 >
                   Cancel
                 </button>
@@ -484,7 +476,7 @@ const Settings = () => {
                 <button
                   type="submit"
                   disabled={changingPassword}
-                  className="flex-1 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 px-4 py-3 font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex-1 rounded-xl bg-[#ed5056] px-4 py-3 font-semibold text-[#191b1e] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {changingPassword ? "Changing..." : "Change Password"}
                 </button>
@@ -495,8 +487,8 @@ const Settings = () => {
       )}
       {isDeleteAccountOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-red-500/30 bg-[#101827] p-6 shadow-2xl">
-            <h2 className="text-2xl font-bold text-red-400">Delete Account</h2>
+          <div className="w-full max-w-md rounded-2xl border border-red-500/30 bg-[var(--ff-surface)] p-6 shadow-2xl">
+            <h2 className="text-2xl font-bold text-[var(--ff-accent-text)]">Delete Account</h2>
 
             <p className="mt-3 leading-6 text-slate-400">
               This will permanently delete your account and all associated
@@ -505,7 +497,7 @@ const Settings = () => {
 
             <div className="mt-6">
               <label className="mb-2 block text-sm font-medium text-slate-300">
-                Type <span className="font-bold text-red-400">DELETE</span> to
+                Type <span className="font-bold text-[var(--ff-accent-text)]">DELETE</span> to
                 confirm
               </label>
 
@@ -514,14 +506,14 @@ const Settings = () => {
                 value={deleteConfirmation}
                 onChange={(e) => setDeleteConfirmation(e.target.value)}
                 placeholder="DELETE"
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none transition focus:border-red-500"
+                className="w-full rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)] px-4 py-3 text-white outline-none transition focus:border-red-500"
               />
             </div>
 
             <div className="mt-6 flex gap-3">
               <button
                 onClick={() => setIsDeleteAccountOpen(false)}
-                className="flex-1 rounded-xl border border-slate-700 px-4 py-3 font-semibold text-slate-300 transition hover:bg-slate-800"
+                className="flex-1 rounded-xl border border-[var(--ff-border-color)] px-4 py-3 font-semibold text-slate-300 transition hover:bg-[var(--ff-surface-inset)]"
               >
                 Cancel
               </button>
@@ -529,7 +521,7 @@ const Settings = () => {
               <button
                 onClick={handleDeleteAccount}
                 disabled={deleteConfirmation !== "DELETE" || deletingAccount}
-                className="flex-1 rounded-xl bg-red-600 px-4 py-3 font-semibold text-white transition hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex-1 rounded-xl bg-red-600 px-4 py-3 font-semibold text-[#fff] transition hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {deletingAccount ? "Deleting..." : "Delete Account"}
               </button>
@@ -539,7 +531,7 @@ const Settings = () => {
       )}
       {isAIModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-700 bg-[#101827] p-6 shadow-2xl">
+          <div className="w-full max-w-lg rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-6 shadow-2xl">
             {/* Header */}
             <div className="flex items-center justify-between">
               <div>
@@ -554,7 +546,7 @@ const Settings = () => {
 
               <button
                 onClick={() => setIsAIModalOpen(false)}
-                className="text-2xl text-slate-500 transition hover:text-white"
+                className="text-2xl text-[var(--ff-fg-muted)] transition hover:text-white"
               >
                 ×
               </button>
@@ -576,7 +568,7 @@ const Settings = () => {
                       model: e.target.value,
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white focus:border-cyan-500 focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)] px-4 py-3 text-white focus:border-[#ed5056] focus:outline-none"
                 >
                   <option>Gemini AI</option>
                 </select>
@@ -596,7 +588,7 @@ const Settings = () => {
                       tone: e.target.value,
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white focus:border-cyan-500 focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)] px-4 py-3 text-white focus:border-[#ed5056] focus:outline-none"
                 >
                   <option>Professional</option>
                   <option>Educational</option>
@@ -619,7 +611,7 @@ const Settings = () => {
                       creativity: e.target.value,
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white focus:border-cyan-500 focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)] px-4 py-3 text-white focus:border-[#ed5056] focus:outline-none"
                 >
                   <option>Low</option>
                   <option>Medium</option>
@@ -641,7 +633,7 @@ const Settings = () => {
                       length: e.target.value,
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white focus:border-cyan-500 focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)] px-4 py-3 text-white focus:border-[#ed5056] focus:outline-none"
                 >
                   <option>Short</option>
                   <option>Medium</option>
@@ -654,7 +646,7 @@ const Settings = () => {
             <div className="mt-7 flex gap-3">
               <button
                 onClick={() => setIsAIModalOpen(false)}
-                className="flex-1 rounded-xl border border-slate-700 px-4 py-3 font-semibold text-slate-300 transition hover:bg-slate-800"
+                className="flex-1 rounded-xl border border-[var(--ff-border-color)] px-4 py-3 font-semibold text-slate-300 transition hover:bg-[var(--ff-surface-inset)]"
               >
                 Cancel
               </button>
@@ -662,7 +654,7 @@ const Settings = () => {
               <button
                 onClick={handleSaveAIPreferences}
                 disabled={savingAI}
-                className="flex-1 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 px-4 py-3 font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex-1 rounded-xl bg-[#ed5056] px-4 py-3 font-semibold text-[#191b1e] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {savingAI ? "Saving..." : "Save Preferences"}
               </button>
@@ -672,7 +664,7 @@ const Settings = () => {
       )}
       {isNotificationModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-700 bg-[#101827] p-6 shadow-2xl">
+          <div className="w-full max-w-lg rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-6 shadow-2xl">
             {/* Header */}
             <div className="flex items-center justify-between">
               <div>
@@ -685,7 +677,7 @@ const Settings = () => {
 
               <button
                 onClick={() => setIsNotificationModalOpen(false)}
-                className="text-2xl text-slate-500 transition hover:text-white"
+                className="text-2xl text-[var(--ff-fg-muted)] transition hover:text-white"
               >
                 ×
               </button>
@@ -694,11 +686,11 @@ const Settings = () => {
             {/* Options */}
             <div className="mt-6 space-y-3">
               {/* Publishing Success */}
-              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-800 bg-slate-900/50 px-4 py-4 transition hover:border-cyan-500/30">
+              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 px-4 py-4 transition hover:border-[#ed5056]/30">
                 <div>
                   <p className="font-medium text-white">Publishing Success</p>
 
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-[var(--ff-fg-muted)]">
                     Notify me when a post is published successfully.
                   </p>
                 </div>
@@ -712,16 +704,16 @@ const Settings = () => {
                       publishingSuccess: e.target.checked,
                     }))
                   }
-                  className="h-5 w-5 accent-cyan-500"
+                  className="h-5 w-5 accent-[#ed5056]"
                 />
               </label>
 
               {/* Publishing Failure */}
-              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-800 bg-slate-900/50 px-4 py-4 transition hover:border-cyan-500/30">
+              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 px-4 py-4 transition hover:border-[#ed5056]/30">
                 <div>
                   <p className="font-medium text-white">Publishing Failure</p>
 
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-[var(--ff-fg-muted)]">
                     Notify me when a post fails to publish.
                   </p>
                 </div>
@@ -735,16 +727,16 @@ const Settings = () => {
                       publishingFailure: e.target.checked,
                     }))
                   }
-                  className="h-5 w-5 accent-cyan-500"
+                  className="h-5 w-5 accent-[#ed5056]"
                 />
               </label>
 
               {/* Weekly Summary */}
-              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-800 bg-slate-900/50 px-4 py-4 transition hover:border-cyan-500/30">
+              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 px-4 py-4 transition hover:border-[#ed5056]/30">
                 <div>
                   <p className="font-medium text-white">Weekly Summary</p>
 
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-[var(--ff-fg-muted)]">
                     Receive a weekly summary of your ForgeFlow activity.
                   </p>
                 </div>
@@ -758,16 +750,16 @@ const Settings = () => {
                       weeklySummary: e.target.checked,
                     }))
                   }
-                  className="h-5 w-5 accent-cyan-500"
+                  className="h-5 w-5 accent-[#ed5056]"
                 />
               </label>
 
               {/* AI Suggestions */}
-              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-800 bg-slate-900/50 px-4 py-4 transition hover:border-cyan-500/30">
+              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 px-4 py-4 transition hover:border-[#ed5056]/30">
                 <div>
                   <p className="font-medium text-white">AI Suggestions</p>
 
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-[var(--ff-fg-muted)]">
                     Receive AI-powered content suggestions.
                   </p>
                 </div>
@@ -781,7 +773,7 @@ const Settings = () => {
                       aiSuggestions: e.target.checked,
                     }))
                   }
-                  className="h-5 w-5 accent-cyan-500"
+                  className="h-5 w-5 accent-[#ed5056]"
                 />
               </label>
             </div>
@@ -790,7 +782,7 @@ const Settings = () => {
             <div className="mt-7 flex gap-3">
               <button
                 onClick={() => setIsNotificationModalOpen(false)}
-                className="flex-1 rounded-xl border border-slate-700 px-4 py-3 font-semibold text-slate-300 transition hover:bg-slate-800"
+                className="flex-1 rounded-xl border border-[var(--ff-border-color)] px-4 py-3 font-semibold text-slate-300 transition hover:bg-[var(--ff-surface-inset)]"
               >
                 Cancel
               </button>
@@ -798,7 +790,7 @@ const Settings = () => {
               <button
                 onClick={handleSaveNotificationPreferences}
                 disabled={savingNotifications}
-                className="flex-1 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 px-4 py-3 font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex-1 rounded-xl bg-[#ed5056] px-4 py-3 font-semibold text-[#191b1e] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {savingNotifications ? "Saving..." : "Save Preferences"}
               </button>

@@ -14,10 +14,10 @@ const LinkedInPreview = ({ title, content, hashtags, media }) => {
   return (
     <section
       id="linkedin-preview"
-      className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#101827] shadow-lg"
+      className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] shadow-lg"
     >
       {/* Header */}
-      <div className="shrink-0 border-b border-slate-800 p-5">
+      <div className="shrink-0 border-b border-[var(--ff-border-color)] p-5">
         <h2 className="text-xl font-semibold text-white">LinkedIn Preview</h2>
 
         <p className="mt-1 text-sm text-slate-400">
@@ -27,7 +27,7 @@ const LinkedInPreview = ({ title, content, hashtags, media }) => {
 
       {/* Preview */}
       <div className="min-h-0 flex-1 overflow-y-auto p-5">
-        <div className="rounded-xl border border-slate-700 bg-slate-900 p-5">
+        <div className="rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)] p-5">
           {/* Profile */}
           <div className="flex items-center gap-3">
             <img
@@ -45,7 +45,7 @@ const LinkedInPreview = ({ title, content, hashtags, media }) => {
                 {user?.headline || "Frontend Developer"}
               </p>
 
-              <div className="mt-1 flex items-center gap-1 text-xs text-slate-500">
+              <div className="mt-1 flex items-center gap-1 text-xs text-[var(--ff-fg-muted)]">
                 <span>Now</span>
                 <FiGlobe size={12} />
               </div>
@@ -68,7 +68,7 @@ const LinkedInPreview = ({ title, content, hashtags, media }) => {
                 {hashtagList.map((tag, index) => (
                   <span
                     key={`${tag}-${index}`}
-                    className="text-sm text-cyan-400"
+                    className="text-sm text-[var(--ff-accent-text)]"
                   >
                     #{tag}
                   </span>
@@ -85,23 +85,23 @@ const LinkedInPreview = ({ title, content, hashtags, media }) => {
               className="mt-5 h-48 w-full rounded-xl object-cover"
             />
           ) : (
-            <div className="mt-5 flex h-48 items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-800 text-slate-500">
+            <div className="mt-5 flex h-48 items-center justify-center rounded-xl border border-dashed border-[var(--ff-border-color)] bg-[var(--ff-surface-inset)] text-[var(--ff-fg-muted)]">
               Featured Image Preview
             </div>
           )}
 
           {/* Stats */}
-          <div className="mt-5 flex items-center justify-between border-t border-slate-800 pt-4 text-sm text-slate-500">
+          <div className="mt-5 flex items-center justify-between border-t border-[var(--ff-border-color)] pt-4 text-sm text-[var(--ff-fg-muted)]">
             <span>👍 142 Likes</span>
 
             <span>18 Comments • 7 Reposts</span>
           </div>
 
           {/* Actions */}
-          <div className="mt-3 grid grid-cols-3 border-t border-slate-800 pt-3">
+          <div className="mt-3 grid grid-cols-3 border-t border-[var(--ff-border-color)] pt-3">
             <button
               type="button"
-              className="flex w-full items-center justify-center gap-1.5 rounded-lg py-2 text-sm text-slate-400 transition hover:bg-slate-800 hover:text-cyan-400"
+              className="flex w-full items-center justify-center gap-1.5 rounded-lg py-2 text-sm text-slate-400 transition hover:bg-[var(--ff-surface-inset)] hover:text-[var(--ff-accent-text)]"
             >
               <FiThumbsUp size={15} className="shrink-0" />
               <span>Like</span>
@@ -109,7 +109,7 @@ const LinkedInPreview = ({ title, content, hashtags, media }) => {
 
             <button
               type="button"
-              className="flex w-full items-center justify-center gap-1.5 rounded-lg py-2 text-sm text-slate-400 transition hover:bg-slate-800 hover:text-cyan-400"
+              className="flex w-full items-center justify-center gap-1.5 rounded-lg py-2 text-sm text-slate-400 transition hover:bg-[var(--ff-surface-inset)] hover:text-[var(--ff-accent-text)]"
             >
               <FiMessageCircle size={15} className="shrink-0" />
               <span>Comment</span>
@@ -117,7 +117,7 @@ const LinkedInPreview = ({ title, content, hashtags, media }) => {
 
             <button
               type="button"
-              className="flex w-full items-center justify-center gap-1.5 rounded-lg py-2 text-sm text-slate-400 transition hover:bg-slate-800 hover:text-cyan-400"
+              className="flex w-full items-center justify-center gap-1.5 rounded-lg py-2 text-sm text-slate-400 transition hover:bg-[var(--ff-surface-inset)] hover:text-[var(--ff-accent-text)]"
             >
               <FiSend size={15} className="shrink-0" />
               <span>Send</span>

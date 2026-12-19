@@ -65,7 +65,7 @@ const ProfileCard = () => {
   return (
     <>
       {/* Profile Card */}
-      <div className="rounded-2xl border border-slate-800 bg-[#101827] p-8">
+      <div className="rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
 
           {/* Left */}
@@ -94,17 +94,17 @@ const ProfileCard = () => {
               <div className="mt-5 flex flex-wrap gap-6 text-sm text-slate-400">
 
                 <div className="flex items-center gap-2">
-                  <FiMail className="text-cyan-400" />
+                  <FiMail className="text-[var(--ff-accent-text)]" />
                   {user?.email}
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <FiMapPin className="text-cyan-400" />
+                  <FiMapPin className="text-[var(--ff-accent-text)]" />
                   {user?.location || "Member"}
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <FiCalendar className="text-cyan-400" />
+                  <FiCalendar className="text-[var(--ff-accent-text)]" />
                   {user?.memberSince || "ForgeFlow User"}
                 </div>
 
@@ -115,7 +115,7 @@ const ProfileCard = () => {
           {/* Edit Button */}
           <button
             onClick={handleOpen}
-            className="flex items-center justify-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-6 py-3 font-semibold text-cyan-400 transition hover:border-cyan-400 hover:bg-cyan-500/20"
+            className="flex items-center justify-center gap-2 rounded-xl border border-[#ed5056]/30 bg-[#ed5056]/10 px-6 py-3 font-semibold text-[var(--ff-accent-text)] transition hover:border-[#ed5056] hover:bg-[#ed5056]/20"
           >
             <FiEdit2 />
             Edit Profile
@@ -128,7 +128,7 @@ const ProfileCard = () => {
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm">
 
-          <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-[#101827] p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-6 shadow-2xl">
 
             {/* Modal Header */}
             <div className="flex items-center justify-between">
@@ -145,7 +145,7 @@ const ProfileCard = () => {
 
               <button
                 onClick={() => setIsOpen(false)}
-                className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                className="rounded-lg p-2 text-slate-400 transition hover:bg-[var(--ff-surface-inset)] hover:text-white"
               >
                 <FiX size={20} />
               </button>
@@ -166,7 +166,7 @@ const ProfileCard = () => {
                   name="fullName"
                   value={formData.fullName}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none transition focus:border-cyan-500"
+                  className="w-full rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)] px-4 py-3 text-white outline-none transition focus:border-[#ed5056]"
                   placeholder="Enter your full name"
                 />
               </div>
@@ -182,7 +182,7 @@ const ProfileCard = () => {
                   name="username"
                   value={formData.username}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none transition focus:border-cyan-500"
+                  className="w-full rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)] px-4 py-3 text-white outline-none transition focus:border-[#ed5056]"
                   placeholder="Enter your username"
                 />
               </div>
@@ -197,10 +197,10 @@ const ProfileCard = () => {
                   type="email"
                   value={user?.email || ""}
                   disabled
-                  className="w-full cursor-not-allowed rounded-xl border border-slate-800 bg-slate-800/50 px-4 py-3 text-slate-500"
+                  className="w-full cursor-not-allowed rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-surface-inset)]/50 px-4 py-3 text-[var(--ff-fg-muted)]"
                 />
 
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-[var(--ff-fg-muted)]">
                   Email cannot be changed here.
                 </p>
               </div>
@@ -211,7 +211,7 @@ const ProfileCard = () => {
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="flex-1 rounded-xl border border-slate-700 px-4 py-3 font-semibold text-slate-300 transition hover:bg-slate-800"
+                  className="flex-1 rounded-xl border border-[var(--ff-border-color)] px-4 py-3 font-semibold text-slate-300 transition hover:bg-[var(--ff-surface-inset)]"
                 >
                   Cancel
                 </button>
@@ -219,7 +219,7 @@ const ProfileCard = () => {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex-1 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 px-4 py-3 font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex-1 rounded-xl bg-[#ed5056] px-4 py-3 font-semibold text-[#191b1e] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {saving ? "Saving..." : "Save Changes"}
                 </button>

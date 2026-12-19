@@ -14,10 +14,10 @@ const statusStyles = {
     "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
 
   draft:
-    "bg-slate-700/60 text-slate-300 border border-slate-600",
+    "bg-[var(--ff-surface-inset)]/60 text-slate-300 border border-[var(--ff-border-color)]",
 
   scheduled:
-    "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20",
+    "bg-[#ed5056]/10 text-[var(--ff-accent-text)] border border-[#ed5056]/20",
 };
 
 const formatDate = (date) => {
@@ -49,13 +49,13 @@ const ContentCard = ({
         min-w-0
         rounded-2xl
         border
-        border-slate-800
-        bg-[#101827]
+        border-[var(--ff-border-color)]
+        bg-[var(--ff-surface)]
         p-4
         transition-all
         duration-300
         hover:-translate-y-1
-        hover:border-cyan-500/40
+        hover:border-[#ed5056]/40
         hover:shadow-2xl
         sm:p-5
       "
@@ -108,13 +108,13 @@ const ContentCard = ({
       {post.hashtags?.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
           {post.hashtags.slice(0, 3).map((tag) => (
-            <span key={tag} className="text-[10px] text-cyan-400 sm:text-xs">
+            <span key={tag} className="text-[10px] text-[var(--ff-accent-text)] sm:text-xs">
               #{tag}
             </span>
           ))}
 
           {post.hashtags.length > 3 && (
-            <span className="text-[10px] text-slate-500 sm:text-xs">
+            <span className="text-[10px] text-[var(--ff-fg-muted)] sm:text-xs">
               +{post.hashtags.length - 3}
             </span>
           )}
@@ -122,14 +122,14 @@ const ContentCard = ({
       )}
 
       {/* Divider */}
-      <div className="my-4 border-t border-slate-800 sm:my-5"></div>
+      <div className="my-4 border-t border-[var(--ff-border-color)] sm:my-5"></div>
 
       {/* Footer */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:flex-row">
         {/* Left */}
         <div className="min-w-0">
           {status === "scheduled" ? (
-            <div className="flex items-center gap-2 text-xs text-cyan-400 sm:text-sm">
+            <div className="flex items-center gap-2 text-xs text-[var(--ff-accent-text)] sm:text-sm">
               <FiCalendar className="shrink-0" />
 
               <span className="truncate">
@@ -157,7 +157,7 @@ const ContentCard = ({
           <button
             type="button"
             onClick={() => onEdit(post)}
-            className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-cyan-400"
+            className="rounded-lg p-2 text-slate-400 transition hover:bg-[var(--ff-surface-inset)] hover:text-[var(--ff-accent-text)]"
             title="Edit"
           >
             <FiEdit2 size={16} />
@@ -167,7 +167,7 @@ const ContentCard = ({
           <button
             type="button"
             onClick={() => onDuplicate(post)}
-            className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-cyan-400"
+            className="rounded-lg p-2 text-slate-400 transition hover:bg-[var(--ff-surface-inset)] hover:text-[var(--ff-accent-text)]"
             title="Duplicate"
           >
             <FiCopy size={16} />
@@ -179,7 +179,7 @@ const ContentCard = ({
               <button
                 type="button"
                 onClick={() => onReschedule(post)}
-                className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-cyan-400"
+                className="rounded-lg p-2 text-slate-400 transition hover:bg-[var(--ff-surface-inset)] hover:text-[var(--ff-accent-text)]"
                 title="Reschedule"
               >
                 <FiRefreshCw size={16} />
@@ -189,7 +189,7 @@ const ContentCard = ({
               <button
                 type="button"
                 onClick={() => onCancelSchedule(post)}
-                className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-red-400"
+                className="rounded-lg p-2 text-slate-400 transition hover:bg-[var(--ff-surface-inset)] hover:text-[var(--ff-accent-text)]"
                 title="Cancel Schedule"
               >
                 <FiXCircle size={16} />
@@ -200,7 +200,7 @@ const ContentCard = ({
             <button
               type="button"
               onClick={() => onDelete(post._id)}
-              className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-red-400"
+              className="rounded-lg p-2 text-slate-400 transition hover:bg-[var(--ff-surface-inset)] hover:text-[var(--ff-accent-text)]"
               title="Delete"
             >
               <FiTrash2 size={16} />

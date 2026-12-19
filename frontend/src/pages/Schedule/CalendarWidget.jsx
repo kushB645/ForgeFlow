@@ -71,7 +71,7 @@ const CalendarWidget = ({ posts }) => {
   };
 
   return (
-    <div className="rounded-2xl bg-slate-950 p-6 text-white">
+    <div className="rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-3 sm:p-6 text-white">
       <div className="mb-6 flex items-center justify-between">
         <div>
           <p className="text-sm text-slate-400">Calendar</p>
@@ -84,21 +84,21 @@ const CalendarWidget = ({ posts }) => {
           <button
             type="button"
             onClick={() => changeMonth(-1)}
-            className="rounded-full p-2 text-slate-300 hover:bg-slate-800"
+            className="rounded-full p-2 text-slate-300 hover:bg-[var(--ff-surface-inset)]"
           >
             <FiChevronLeft />
           </button>
           <button
             type="button"
             onClick={() => changeMonth(1)}
-            className="rounded-full p-2 text-slate-300 hover:bg-slate-800"
+            className="rounded-full p-2 text-slate-300 hover:bg-[var(--ff-surface-inset)]"
           >
             <FiChevronRight />
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-7 gap-2 text-center text-xs uppercase tracking-wide text-slate-500">
+      <div className="grid grid-cols-7 gap-2 text-center text-xs uppercase tracking-wide text-[var(--ff-fg-muted)]">
         {days.map((day) => (
           <div key={day}>{day}</div>
         ))}
@@ -121,15 +121,15 @@ const CalendarWidget = ({ posts }) => {
               key={index}
               className={`aspect-square rounded-xl border transition-all duration-300 ${
                 date
-                  ? "border-slate-800 bg-slate-900 hover:border-cyan-500/50 hover:bg-slate-800"
+                  ? "border-[var(--ff-border-color)] bg-[var(--ff-bg)] hover:border-[#ed5056]/50 hover:bg-[var(--ff-surface-inset)]"
                   : "border-transparent bg-transparent"
-              } ${isToday ? "border-cyan-500 bg-cyan-500/10" : ""}`}
+              } ${isToday ? "border-[#ed5056] bg-[#ed5056]/10" : ""}`}
             >
               {date && (
                 <div className="flex h-full flex-col items-center justify-center">
                   <span
                     className={`text-sm font-semibold ${
-                      isToday ? "text-cyan-400" : "text-white"
+                      isToday ? "text-[var(--ff-accent-text)]" : "text-white"
                     }`}
                   >
                     {date}
@@ -141,7 +141,7 @@ const CalendarWidget = ({ posts }) => {
                     )}
 
                     {totalScheduled > 0 && (
-                      <span className="rounded-full bg-cyan-500 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                      <span className="rounded-full bg-[#ed5056] px-1.5 py-0.5 text-[10px] font-semibold text-[#191b1e]">
                         {totalScheduled}
                       </span>
                     )}
@@ -153,9 +153,9 @@ const CalendarWidget = ({ posts }) => {
         })}
       </div>
 
-      <div className="mt-8 flex items-center gap-8 border-t border-slate-800 pt-6 text-sm">
+      <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-[var(--ff-border-color)] pt-6 text-sm">
         <div className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-full bg-cyan-400"></span>
+          <span className="h-3 w-3 rounded-full bg-[#ed5056]"></span>
           <span className="text-slate-400">Scheduled Post</span>
         </div>
 
@@ -164,7 +164,7 @@ const CalendarWidget = ({ posts }) => {
           <button
             type="button"
             onClick={() => setCurrentDate(new Date())}
-            className="rounded-lg bg-cyan-500 px-3 py-2 text-sm font-medium text-slate-900 transition hover:bg-cyan-400"
+            className="rounded-lg bg-[#ed5056] px-3 py-2 text-sm font-medium text-[#191b1e] transition hover:bg-[#fb7176]"
           >
             Today
           </button>

@@ -10,7 +10,7 @@ const EditorToolbar = ({
   publishing,
 }) => {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#101827] px-3 py-3 shadow-lg sm:px-4 lg:px-6 lg:py-4">
+    <div className="rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] px-3 py-3 shadow-lg sm:px-4 lg:px-6 lg:py-4">
       {/* Left + Right */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         {/* Left */}
@@ -19,7 +19,7 @@ const EditorToolbar = ({
             <button
               onClick={handleClear}
               disabled={saving || scheduling || publishing}
-              className="rounded-lg border border-slate-700 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-red-500 hover:bg-red-500/10 hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm"
+              className="rounded-lg border border-[var(--ff-border-color)] px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-red-500 hover:bg-red-500/10 hover:text-[var(--ff-accent-text)] disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm"
             >
               <span className="flex items-center gap-2">
                 <FiTrash2 />
@@ -40,7 +40,7 @@ const EditorToolbar = ({
           <button
             onClick={handleSaveDraft}
             disabled={saving}
-            className="rounded-lg border border-slate-700 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-cyan-500 hover:bg-cyan-500/10 hover:text-cyan-400 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm"
+            className="rounded-lg border border-[var(--ff-border-color)] px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-[#ed5056] hover:bg-[#ed5056]/10 hover:text-[var(--ff-accent-text)] disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm"
           >
             <span className="flex items-center justify-center gap-2">
               <FiSave />
@@ -56,7 +56,7 @@ const EditorToolbar = ({
                 block: "start",
               });
             }}
-            className="rounded-lg border border-slate-700 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-indigo-500 hover:bg-indigo-500/10 hover:text-indigo-400 sm:px-4 sm:text-sm"
+            className="rounded-lg border border-[var(--ff-border-color)] px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-[#ed5056] hover:bg-[#ed5056]/10 hover:text-[var(--ff-accent-text)] sm:px-4 sm:text-sm"
           >
             <span className="flex items-center justify-center gap-2">
               <FiEye />
@@ -67,7 +67,7 @@ const EditorToolbar = ({
           <button
             onClick={handleSchedule}
             disabled={scheduling || publishing || saving}
-            className="rounded-lg border border-slate-700 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-violet-500 hover:bg-violet-500/10 hover:text-violet-400 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm"
+            className="rounded-lg border border-[var(--ff-border-color)] px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-[#ed5056] hover:bg-[#ed5056]/10 hover:text-[var(--ff-accent-text)] disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm"
           >
             <span className="flex items-center justify-center gap-2">
               <FiCalendar />
@@ -78,7 +78,7 @@ const EditorToolbar = ({
           <button
             onClick={handlePublish}
             disabled={publishing || scheduling || saving}
-            className="rounded-lg bg-gradient-to-r from-cyan-500 to-violet-500 px-3 py-2 text-xs font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm lg:px-5"
+            className="rounded-lg bg-[#ed5056] px-3 py-2 text-xs font-semibold text-[#191b1e] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm lg:px-5"
           >
             <span className="flex items-center justify-center gap-2">
               <FiSend />

@@ -37,7 +37,7 @@ const ScheduleModal = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-[#101827] p-8">
+      <div className="w-full max-w-md rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-8">
         {/* Header */}
         <div className="mb-6 flex items-center justify-between">
           <div>
@@ -56,7 +56,7 @@ const ScheduleModal = ({
 
           <button
             onClick={onClose}
-            className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            className="rounded-lg p-2 text-slate-400 transition hover:bg-[var(--ff-surface-inset)] hover:text-white"
           >
             <FiX />
           </button>
@@ -73,7 +73,7 @@ const ScheduleModal = ({
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-cyan-500"
+            className="w-full rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)] px-4 py-3 text-white outline-none focus:border-[#ed5056]"
           />
         </div>
 
@@ -88,7 +88,7 @@ const ScheduleModal = ({
             type="time"
             value={time}
             onChange={(e) => setTime(e.target.value)}
-            className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-cyan-500"
+            className="w-full rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)] px-4 py-3 text-white outline-none focus:border-[#ed5056]"
           />
         </div>
 
@@ -96,7 +96,7 @@ const ScheduleModal = ({
         <div className="mt-8 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="rounded-xl border border-slate-700 px-5 py-3 text-slate-300 transition hover:border-red-500 hover:text-red-400"
+            className="rounded-xl border border-[var(--ff-border-color)] px-5 py-3 text-slate-300 transition hover:border-red-500 hover:text-[var(--ff-accent-text)]"
           >
             Cancel
           </button>
@@ -104,7 +104,7 @@ const ScheduleModal = ({
           <button
             onClick={handleSchedule}
             disabled={!date || !time}
-            className="rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 px-6 py-3 font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-xl bg-[#ed5056] px-6 py-3 font-semibold text-[#191b1e] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {mode === "reschedule"
               ? "Reschedule"

@@ -9,10 +9,10 @@ const SettingCard = ({
   onClick,
 }) => {
   return (
-    <div className="group rounded-2xl border border-slate-800 bg-[#101827] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40">
+    <div className="group rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#ed5056]/40">
       {/* Header */}
       <div className="flex items-start gap-4">
-        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400">
+        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#ed5056]/10 text-[var(--ff-accent-text)]">
           {icon}
         </div>
 
@@ -28,20 +28,20 @@ const SettingCard = ({
       </div>
 
       {/* Divider */}
-      <div className="my-6 border-t border-slate-800"></div>
+      <div className="my-6 border-t border-[var(--ff-border-color)]"></div>
 
       {/* Options */}
       <div className="space-y-3">
         {items.map((item, index) => (
           <div
             key={index}
-            className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3 transition hover:border-cyan-500/30 hover:bg-slate-900"
+            className="flex items-center justify-between rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/40 px-4 py-3 transition hover:border-[#ed5056]/30 hover:bg-[var(--ff-bg)]"
           >
             <span className="text-sm text-slate-300">
               {item}
             </span>
 
-            <FiChevronRight className="text-slate-500 transition group-hover:text-cyan-400" />
+            <FiChevronRight className="text-[var(--ff-fg-muted)] transition group-hover:text-[var(--ff-accent-text)]" />
           </div>
         ))}
       </div>
@@ -49,7 +49,7 @@ const SettingCard = ({
       {/* Footer */}
       <button
         onClick={onClick}
-        className="mt-6 w-full rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 py-3 font-semibold text-white transition hover:opacity-90"
+        className="mt-6 w-full rounded-xl bg-[#ed5056] py-3 font-semibold text-[#191b1e] transition hover:opacity-90"
       >
         {buttonText}
       </button>

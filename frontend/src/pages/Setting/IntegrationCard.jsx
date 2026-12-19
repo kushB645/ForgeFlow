@@ -24,11 +24,11 @@ const IntegrationCard = ({
     : "Unknown";
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#101827] p-6 transition-all duration-300 hover:border-cyan-500/30">
+    <div className="rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-6 transition-all duration-300 hover:border-[#ed5056]/30">
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#0077B5]/15 text-[#0077B5]">
+          <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#0077B5]/15 text-[var(--ff-linkedin)]">
             <FiLinkedin size={28} />
           </div>
 
@@ -48,7 +48,7 @@ const IntegrationCard = ({
           className={`flex shrink-0 items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${
             connected
               ? "border border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
-              : "border border-red-500/20 bg-red-500/10 text-red-400"
+              : "border border-red-500/20 bg-red-500/10 text-[var(--ff-accent-text)]"
           }`}
         >
           <FiCheckCircle />
@@ -59,17 +59,17 @@ const IntegrationCard = ({
 
       {/* Loading */}
       {loading ? (
-        <div className="mt-8 rounded-xl border border-slate-800 bg-slate-900/50 p-6">
-          <div className="h-4 w-40 animate-pulse rounded bg-slate-800" />
+        <div className="mt-8 rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 p-6">
+          <div className="h-4 w-40 animate-pulse rounded bg-[var(--ff-surface-inset)]" />
 
-          <div className="mt-3 h-3 w-56 animate-pulse rounded bg-slate-800" />
+          <div className="mt-3 h-3 w-56 animate-pulse rounded bg-[var(--ff-surface-inset)]" />
 
-          <div className="mt-6 h-3 w-32 animate-pulse rounded bg-slate-800" />
+          <div className="mt-6 h-3 w-32 animate-pulse rounded bg-[var(--ff-surface-inset)]" />
         </div>
       ) : connected ? (
         <>
           {/* Account */}
-          <div className="mt-8 flex items-center gap-4 rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+          <div className="mt-8 flex items-center gap-4 rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 p-4">
             {account?.profilePicture ? (
               <img
                 src={account.profilePicture}
@@ -83,7 +83,7 @@ const IntegrationCard = ({
             ) : null}
 
             <div
-              className={`h-14 w-14 items-center justify-center rounded-full bg-[#0077B5]/20 text-[#0077B5] ${
+              className={`h-14 w-14 items-center justify-center rounded-full bg-[#0077B5]/20 text-[var(--ff-linkedin)] ${
                 account?.profilePicture ? "hidden" : "flex"
               }`}
             >
@@ -99,13 +99,13 @@ const IntegrationCard = ({
 
           {/* Token information */}
           <div className="mt-4 grid grid-cols-2 gap-4">
-            <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+            <div className="rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 p-4">
               <p className="text-sm text-slate-400">Connection Status</p>
 
               <h3 className="mt-2 font-semibold text-emerald-400">Active</h3>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+            <div className="rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 p-4">
               <p className="text-sm text-slate-400">Token Expires</p>
 
               <h3 className="mt-2 font-semibold text-white">{expiresAt}</h3>
@@ -113,8 +113,8 @@ const IntegrationCard = ({
           </div>
 
           {/* Features */}
-          <div className="mt-6 rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-4">
-            <h4 className="font-semibold text-cyan-400">Connected Features</h4>
+          <div className="mt-6 rounded-xl border border-[#ed5056]/20 bg-[#ed5056]/5 p-4">
+            <h4 className="font-semibold text-[var(--ff-accent-text)]">Connected Features</h4>
 
             <ul className="mt-3 space-y-2 text-sm text-slate-300">
               <li>• Publish posts directly to LinkedIn</li>
@@ -129,7 +129,7 @@ const IntegrationCard = ({
             <button
               type="button"
               onClick={onConnect}
-              className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-500 px-5 py-3 font-semibold text-white transition hover:opacity-90"
+              className="flex items-center gap-2 rounded-xl bg-[#ed5056] px-5 py-3 font-semibold text-[#191b1e] transition hover:opacity-90"
             >
               <FiRefreshCw />
               Reconnect
@@ -140,7 +140,7 @@ const IntegrationCard = ({
                 href={profileUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 rounded-xl border border-slate-700 px-5 py-3 text-slate-300 transition hover:border-cyan-500 hover:text-cyan-400"
+                className="flex items-center gap-2 rounded-xl border border-[var(--ff-border-color)] px-5 py-3 text-slate-300 transition hover:border-[#ed5056] hover:text-[var(--ff-accent-text)]"
               >
                 <FiExternalLink />
                 View Profile
@@ -150,7 +150,7 @@ const IntegrationCard = ({
             <button
               type="button"
               onClick={onDisconnect}
-              className="flex items-center gap-2 rounded-xl border border-red-500/30 px-5 py-3 text-red-400 transition hover:bg-red-500/10"
+              className="flex items-center gap-2 rounded-xl border border-red-500/30 px-5 py-3 text-[var(--ff-accent-text)] transition hover:bg-red-500/10"
             >
               <FiLogOut />
               Disconnect
@@ -160,8 +160,8 @@ const IntegrationCard = ({
       ) : (
         <>
           {/* Not Connected */}
-          <div className="mt-8 rounded-xl border border-slate-800 bg-slate-900/50 p-6 text-center">
-            <FiLinkedin className="mx-auto text-4xl text-slate-600" />
+          <div className="mt-8 rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 p-6 text-center">
+            <FiLinkedin className="mx-auto text-4xl text-[var(--ff-fg-muted)]" />
 
             <h3 className="mt-4 text-lg font-semibold text-white">
               Connect your LinkedIn account
@@ -176,7 +176,7 @@ const IntegrationCard = ({
           <button
             type="button"
             onClick={onConnect}
-            className="mt-6 w-full rounded-xl bg-[#0077B5] py-3 font-semibold text-white transition hover:bg-[#006399]"
+            className="mt-6 w-full rounded-xl bg-[#0077B5] py-3 font-semibold text-[#fff] transition hover:bg-[#006399]"
           >
             Connect LinkedIn
           </button>

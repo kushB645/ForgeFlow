@@ -43,8 +43,8 @@ const ActivityTimeline = ({ posts = [] }) => {
             minute: "2-digit",
           }),
           icon: <FiClock />,
-          color: "text-cyan-400",
-          bg: "bg-cyan-500/10",
+          color: "text-[var(--ff-accent-text)]",
+          bg: "bg-[#ed5056]/10",
         };
       }
 
@@ -82,15 +82,15 @@ const ActivityTimeline = ({ posts = [] }) => {
           }
         ),
         icon: <FiXCircle />,
-        color: "text-red-400",
+        color: "text-[var(--ff-accent-text)]",
         bg: "bg-red-500/10",
       };
     });
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#101827]">
+    <div className="rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)]">
       {/* Header */}
-      <div className="border-b border-slate-800 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+      <div className="border-b border-[var(--ff-border-color)] px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
         <h2 className="text-xl font-bold text-white sm:text-2xl">
           Recent Activity
         </h2>
@@ -103,13 +103,13 @@ const ActivityTimeline = ({ posts = [] }) => {
       {/* Timeline */}
       <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
         {activities.length === 0 ? (
-          <div className="py-8 text-center text-sm text-slate-500 sm:py-10">
+          <div className="py-8 text-center text-sm text-[var(--ff-fg-muted)] sm:py-10">
             No recent activity yet.
           </div>
         ) : (
           <div className="relative">
             {/* Vertical Line */}
-            <div className="absolute left-5 top-0 h-full w-px bg-slate-800 sm:left-6" />
+            <div className="absolute left-5 top-0 h-full w-px bg-[var(--ff-surface-inset)] sm:left-6" />
 
             <div className="space-y-5 sm:space-y-6 lg:space-y-8">
               {activities.map((activity) => (
@@ -125,7 +125,7 @@ const ActivityTimeline = ({ posts = [] }) => {
                   </div>
 
                   {/* Content */}
-                  <div className="min-w-0 flex-1 rounded-xl border border-slate-800 bg-slate-900/50 p-3 transition hover:border-cyan-500/30 sm:p-4 lg:p-5">
+                  <div className="min-w-0 flex-1 rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 p-3 transition hover:border-[#ed5056]/30 sm:p-4 lg:p-5">
                     <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
                       <div className="min-w-0">
                         <h3 className="truncate text-sm font-semibold text-white sm:text-base">
@@ -137,7 +137,7 @@ const ActivityTimeline = ({ posts = [] }) => {
                         </p>
                       </div>
 
-                      <span className="shrink-0 text-[10px] text-slate-500 sm:text-xs lg:text-sm">
+                      <span className="shrink-0 text-[10px] text-[var(--ff-fg-muted)] sm:text-xs lg:text-sm">
                         {activity.time}
                       </span>
                     </div>

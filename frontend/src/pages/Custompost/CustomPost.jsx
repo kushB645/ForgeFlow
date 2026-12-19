@@ -200,21 +200,8 @@ const CustomPost = () => {
   return (
     <section className="space-y-6 sm:space-y-8">
       {/* Hero */}
-      <div className="px-2 text-center sm:px-0">
-        <span className="inline-flex rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-400 sm:px-4 sm:text-sm">
-          Manual Writing
-        </span>
-
-        <h1 className="mt-4 text-3xl font-bold text-white sm:mt-5 sm:text-4xl md:text-5xl">
-          Custom{" "}
-          <span className="bg-gradient-to-r from-violet-400 to-indigo-500 bg-clip-text text-transparent">
-            Post
-          </span>
-        </h1>
-
-        <p className="mx-auto mt-3 max-w-3xl px-2 text-sm text-slate-400 sm:mt-4 sm:px-0 sm:text-base md:text-lg">
-          Write your LinkedIn post from scratch with a distraction-free editor.
-        </p>
+      <div><h1 className="text-4xl font-semibold leading-tight tracking-[-.055em] sm:text-5xl">Custom <em className="font-serif font-normal text-[var(--ff-accent-text)]">post.</em></h1>
+        <p className="mt-2 text-slate-400">Write from scratch and see how your post will look on LinkedIn.</p>
       </div>
 
       {/* Writing Stats */}

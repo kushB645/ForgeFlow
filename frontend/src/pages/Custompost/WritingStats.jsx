@@ -12,7 +12,7 @@ const WritingStats = ({ content = "" }) => {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
       {/* Words */}
-      <div className="min-w-0 rounded-2xl border border-slate-800 bg-[#101827] p-4 sm:p-5">
+      <div className="min-w-0 rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-4 sm:p-5">
         <p className="flex items-center gap-1.5 text-xs text-slate-400 sm:gap-2 sm:text-sm">
           <FiType className="shrink-0" />
           <span>Words</span>
@@ -24,7 +24,7 @@ const WritingStats = ({ content = "" }) => {
       </div>
 
       {/* Characters */}
-      <div className="min-w-0 rounded-2xl border border-slate-800 bg-[#101827] p-4 sm:p-5">
+      <div className="min-w-0 rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-4 sm:p-5">
         <p className="flex items-center gap-1.5 text-xs text-slate-400 sm:gap-2 sm:text-sm">
           <FiFileText className="shrink-0" />
           <span>Characters</span>
@@ -36,7 +36,7 @@ const WritingStats = ({ content = "" }) => {
       </div>
 
       {/* Reading Time */}
-      <div className="min-w-0 rounded-2xl border border-slate-800 bg-[#101827] p-4 sm:p-5">
+      <div className="min-w-0 rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-4 sm:p-5">
         <p className="flex items-center gap-1.5 text-xs text-slate-400 sm:gap-2 sm:text-sm">
           <FiClock className="shrink-0" />
           <span>Reading Time</span>
@@ -48,7 +48,7 @@ const WritingStats = ({ content = "" }) => {
       </div>
 
       {/* Status */}
-      <div className="min-w-0 rounded-2xl border border-slate-800 bg-[#101827] p-4 sm:p-5">
+      <div className="min-w-0 rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-4 sm:p-5">
         <p className="flex items-center gap-1.5 text-xs text-slate-400 sm:gap-2 sm:text-sm">
           <FiCheckCircle className="shrink-0" />
           <span>Status</span>

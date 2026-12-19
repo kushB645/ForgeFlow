@@ -243,14 +243,12 @@ const ContentLibrary = () => {
   return (
     <section className="space-y-6 sm:space-y-8">
       {/* Header */}
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold text-white sm:text-3xl">
-            Content Library
-          </h1>
+          <h1 className="text-4xl font-semibold leading-tight tracking-[-.055em] sm:text-5xl">Content <em className="font-serif font-normal text-[var(--ff-accent-text)]">library.</em></h1>
 
           <p className="mt-2 text-sm text-slate-400 sm:mt-3 sm:text-base">
-            Manage and organize your elite content drafts and assets.
+            Find drafts, scheduled posts and published work.
           </p>
         </div>
 
@@ -288,7 +286,7 @@ const ContentLibrary = () => {
       {/* Posts */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {filteredPosts.length === 0 ? (
-          <div className="col-span-1 rounded-2xl border border-dashed border-slate-700 p-8 text-center sm:col-span-2 sm:p-10 lg:col-span-3 lg:p-12">
+          <div className="col-span-1 rounded-2xl border border-dashed border-[var(--ff-border-color)] p-8 text-center sm:col-span-2 sm:p-10 lg:col-span-3 lg:p-12">
             <h2 className="text-xl font-semibold text-white sm:text-2xl">
               No {activeFilter === "all" ? "" : activeFilter} posts yet
             </h2>

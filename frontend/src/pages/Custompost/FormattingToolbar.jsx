@@ -94,14 +94,14 @@ const FormattingToolbar = ({ content, setContent }) => {
   ];
 
   return (
-    <div className="flex flex-wrap items-center gap-3 border-b border-slate-800 px-6 py-4">
+    <div className="flex flex-wrap items-center gap-3 border-b border-[var(--ff-border-color)] px-6 py-4">
       {tools.map((tool) => (
         <button
           key={tool.title}
           type="button"
           title={tool.title}
           onClick={tool.action}
-          className="rounded-lg border border-slate-700 p-2 text-slate-300 transition hover:border-cyan-500 hover:bg-cyan-500/10 hover:text-cyan-400"
+          className="rounded-lg border border-[var(--ff-border-color)] p-2 text-slate-300 transition hover:border-[#ed5056] hover:bg-[#ed5056]/10 hover:text-[var(--ff-accent-text)]"
         >
           {tool.icon}
         </button>

@@ -19,16 +19,16 @@ const ScheduleStats = ({ posts }) => {
       value: scheduledToday.length,
       subtitle: "Posts queued today",
       icon: <FiCalendar size={22} />,
-      color: "text-cyan-400",
-      bg: "bg-cyan-500/10",
+      color: "text-[var(--ff-accent-text)]",
+      bg: "bg-[#ed5056]/10",
     },
     {
       title: "Upcoming",
       value: scheduledPosts.length,
       subtitle: "Scheduled posts",
       icon: <FiClock size={22} />,
-      color: "text-violet-400",
-      bg: "bg-violet-500/10",
+      color: "text-[var(--ff-accent-text)]",
+      bg: "bg-[#ed5056]/10",
     },
     {
       title: "Published",
@@ -52,7 +52,7 @@ const ScheduleStats = ({ posts }) => {
       {stats.map((item) => (
         <div
           key={item.title}
-          className="group rounded-2xl border border-slate-800 bg-[#101827] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-xl"
+          className="group rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#ed5056]/40 hover:shadow-xl"
         >
           <div className="flex items-start justify-between">
             <div>
@@ -62,7 +62,7 @@ const ScheduleStats = ({ posts }) => {
                 {item.value}
               </h2>
 
-              <p className="mt-2 text-sm text-slate-500">{item.subtitle}</p>
+              <p className="mt-2 text-sm text-[var(--ff-fg-muted)]">{item.subtitle}</p>
             </div>
 
             <div
