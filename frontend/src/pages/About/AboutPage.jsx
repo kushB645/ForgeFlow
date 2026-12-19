@@ -1,3 +1,4 @@
+import usePublicTheme from "../LandingPage/usePublicTheme";
 import { Link } from "react-router-dom";
 import {
   FiArrowRight,
@@ -14,7 +15,7 @@ import {
   FiLinkedin,
 } from "react-icons/fi";
 import PublicNavbar from "../../components/Navigation/PublicNavbar";
-import PublicFooter from "../../components/Navigation/PublicFooter";
+import LandingFooter from "../LandingPage/LandingFooter";
 
 const builtFeatures = [
   {
@@ -83,9 +84,10 @@ const values = [
 ];
 
 const AboutPage = () => {
+  const { theme, toggleTheme } = usePublicTheme();
   return (
-    <div className="min-h-screen bg-[#080D18] text-white selection:bg-cyan-500/30 selection:text-cyan-200">
-      <PublicNavbar />
+    <div id="forge-intro" data-theme={theme} className="ff-landing-theme public-inner-page min-h-screen bg-[var(--ff-bg)] text-[var(--ff-fg)]">
+      <PublicNavbar landing theme={theme} onToggleTheme={toggleTheme} />
 
       <main className="relative pt-28 sm:pt-36 overflow-hidden">
         {/* Glow ambient background */}
@@ -100,7 +102,7 @@ const AboutPage = () => {
 
             <h1 className="mt-8 text-4xl sm:text-6xl font-black tracking-tight leading-[1.1]">
               Built by an independent creator,{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-violet-400 bg-clip-text text-transparent">
+              <span className="font-serif italic font-normal text-[var(--ff-accent-text)]">
                 for creators & developers.
               </span>
             </h1>
@@ -248,7 +250,7 @@ const AboutPage = () => {
 
         {/* Solo Creator Message Card */}
         <section className="px-5 py-20 sm:px-8">
-          <div className="mx-auto max-w-4xl rounded-2xl border border-cyan-500/30 bg-gradient-to-r from-cyan-950/40 to-slate-900 p-8 sm:p-12 text-center">
+          <div className="mx-auto max-w-4xl rounded-2xl border border-cyan-500/30 bg-[var(--ff-surface)] p-8 sm:p-12 text-center">
             <div className="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 text-xs text-cyan-300 font-semibold mb-4">
               Direct & Independent
             </div>
@@ -286,7 +288,7 @@ const AboutPage = () => {
         </section>
       </main>
 
-      <PublicFooter />
+      <LandingFooter />
     </div>
   );
 };

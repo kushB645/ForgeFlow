@@ -1,3 +1,4 @@
+import usePublicTheme from "../LandingPage/usePublicTheme";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -13,9 +14,10 @@ import {
 } from "react-icons/fi";
 import toast from "react-hot-toast";
 import PublicNavbar from "../../components/Navigation/PublicNavbar";
-import PublicFooter from "../../components/Navigation/PublicFooter";
+import LandingFooter from "../LandingPage/LandingFooter";
 
 const ContactPage = () => {
+  const { theme, toggleTheme } = usePublicTheme();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -49,8 +51,8 @@ const ContactPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080D18] text-white selection:bg-cyan-500/30 selection:text-cyan-200">
-      <PublicNavbar />
+    <div id="forge-intro" data-theme={theme} className="ff-landing-theme public-inner-page min-h-screen bg-[var(--ff-bg)] text-[var(--ff-fg)] selection:bg-[#e34a4f]/25">
+      <PublicNavbar landing theme={theme} onToggleTheme={toggleTheme} />
 
       <main className="relative pt-28 sm:pt-36 pb-20 overflow-hidden">
         {/* Glow ambient background */}
@@ -65,7 +67,7 @@ const ContactPage = () => {
 
             <h1 className="mt-8 text-4xl sm:text-6xl font-black tracking-tight leading-[1.1]">
               Get in touch with the{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-violet-400 bg-clip-text text-transparent">
+              <span className="font-serif italic font-normal text-[var(--ff-accent-text)]">
                 creator of ForgeFlow.
               </span>
             </h1>
@@ -317,7 +319,7 @@ const ContactPage = () => {
         </section>
       </main>
 
-      <PublicFooter />
+      <LandingFooter />
     </div>
   );
 };

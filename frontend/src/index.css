@@ -160,3 +160,16 @@ html, body, #root {
 
 @keyframes ff-nav-enter { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes ff-footer-enter { from { opacity: .55; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Shared public-page palette for contact and legal content. */
+.public-inner-page [class*="bg-[#080D18]"],
+.public-inner-page [class*="bg-[#0B1220]"] { background: var(--ff-bg); }
+.public-inner-page [class*="bg-[#0E1526]"] { background: var(--ff-surface); }
+.public-inner-page [class*="text-cyan"],
+.public-inner-page [class*="text-violet"],
+.public-inner-page [class*="text-teal"] { color: var(--ff-accent-text); }
+.public-inner-page [class*="from-cyan"],
+.public-inner-page [class*="from-violet"] { --tw-gradient-from: #e34a4f; --tw-gradient-to: #a9afb8; }
+.public-inner-page input:focus,
+.public-inner-page textarea:focus,
+.public-inner-page select:focus { border-color: #e34a4f; outline-color: #e34a4f; }

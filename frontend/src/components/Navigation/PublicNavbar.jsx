@@ -4,7 +4,7 @@ import { FiMenu, FiX, FiArrowRight, FiMoon, FiSun } from "react-icons/fi";
 import { HiSparkles } from "react-icons/hi";
 import logo from "../../assets/logo.png";
 
-const ThemeToggle = ({ theme, onToggleTheme, compact = false, className = "" }) => {
+export const ThemeToggle = ({ theme, onToggleTheme, compact = false, className = "" }) => {
   if (!onToggleTheme) return null;
 
   const targetTheme = theme === "dark" ? "light" : "dark";
@@ -35,9 +35,9 @@ const PublicNavbar = ({ theme = "dark", onToggleTheme, landing = false }) => {
   ] : [
     { label: "Features", path: "/#features", isHash: true },
     { label: "How It Works", path: "/how-it-works" },
-    { label: "Why ForgeFlow", path: "/why" },
+
     { label: "Pricing", path: "/pricing" },
-    { label: "About", path: "/about" },
+
     { label: "Contact", path: "/contact" },
   ];
 

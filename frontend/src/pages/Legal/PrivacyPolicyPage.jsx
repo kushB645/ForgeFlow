@@ -1,12 +1,14 @@
+import usePublicTheme from "../LandingPage/usePublicTheme";
 import { Link } from "react-router-dom";
 import { FiShield, FiLock, FiEye, FiCheckCircle, FiTrash2, FiMail } from "react-icons/fi";
 import PublicNavbar from "../../components/Navigation/PublicNavbar";
-import PublicFooter from "../../components/Navigation/PublicFooter";
+import LandingFooter from "../LandingPage/LandingFooter";
 
 const PrivacyPolicyPage = () => {
+  const { theme, toggleTheme } = usePublicTheme();
   return (
-    <div className="min-h-screen bg-[#080D18] text-white selection:bg-cyan-500/30 selection:text-cyan-200">
-      <PublicNavbar />
+    <div id="forge-intro" data-theme={theme} className="ff-landing-theme public-inner-page min-h-screen bg-[var(--ff-bg)] text-[var(--ff-fg)] selection:bg-[#e34a4f]/25">
+      <PublicNavbar landing theme={theme} onToggleTheme={toggleTheme} />
 
       <main className="relative pt-28 sm:pt-36 pb-20 overflow-hidden">
         {/* Glow ambient background */}
@@ -122,7 +124,7 @@ const PrivacyPolicyPage = () => {
         </div>
       </main>
 
-      <PublicFooter />
+      <LandingFooter />
     </div>
   );
 };

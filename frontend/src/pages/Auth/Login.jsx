@@ -1,3 +1,4 @@
+import AuthLayout from "./AuthLayout";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { loginUser, getCurrentUser } from "../../services/auth.service";
@@ -54,38 +55,36 @@ const Login = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0B1220] px-4 py-8">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-md rounded-2xl bg-slate-900 p-6 shadow-lg sm:p-8"
-      >
-        <h1 className="mb-6 text-center text-3xl font-bold text-white">
-          Login
-        </h1>
-
+    <AuthLayout>
+      <form onSubmit={handleSubmit}>
+        <label htmlFor="email" className="mb-2 block text-sm">Email</label>
         <input
+          id="email" autoComplete="email"
           type="email"
           name="email"
           placeholder="Email"
           value={form.email}
           onChange={handleChange}
-          className="mb-4 w-full rounded-lg border border-slate-700 bg-slate-800 p-3 text-white outline-none focus:border-cyan-500"
+          className="mb-4 w-full rounded-lg border border-[var(--ff-border-color)] bg-[var(--ff-bg)] p-3 text-[var(--ff-fg)] outline-none focus:border-[#e34a4f]"
         />
 
+        <label htmlFor="password" className="mb-2 block text-sm">Password</label>
         <div className="relative mb-6">
+
           <input
+            id="password" autoComplete="current-password"
             type={showPassword ? "text" : "password"}
             name="password"
             placeholder="Password"
             value={form.password}
             onChange={handleChange}
-            className="w-full rounded-lg border border-slate-700 bg-slate-800 p-3 pr-11 text-white outline-none focus:border-cyan-500"
+            className="w-full rounded-lg border border-[var(--ff-border-color)] bg-[var(--ff-bg)] p-3 pr-11 text-[var(--ff-fg)] outline-none focus:border-[#e34a4f]"
           />
 
           <button
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-cyan-400"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--ff-fg-muted)] transition hover:text-[var(--ff-accent-text)]"
             aria-label={showPassword ? "Hide password" : "Show password"}
           >
             {showPassword ? <FiEyeOff size={19} /> : <FiEye size={19} />}
@@ -95,22 +94,22 @@ const Login = () => {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-lg bg-purple-600 py-3 font-semibold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-full rounded-lg bg-[#ed5056] py-3 font-bold text-[#191b1e] transition hover:bg-[#fb7176] disabled:opacity-60"
         >
           {loading ? "Logging in..." : "Login"}
         </button>
 
-        <p className="mt-5 text-center text-slate-400">
+        <p className="mt-5 text-center text-[var(--ff-fg-muted)]">
           Don't have an account?{" "}
           <Link
-            className="text-purple-400 hover:text-purple-300"
+            className="text-[var(--ff-accent-text)] hover:underline"
             to="/register"
           >
             Register
           </Link>
         </p>
       </form>
-    </div>
+    </AuthLayout>
   );
 };
 

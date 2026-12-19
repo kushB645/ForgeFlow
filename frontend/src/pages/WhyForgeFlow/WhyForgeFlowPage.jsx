@@ -1,3 +1,4 @@
+import usePublicTheme from "../LandingPage/usePublicTheme";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -8,7 +9,7 @@ import {
   FiSliders,
 } from "react-icons/fi";
 import PublicNavbar from "../../components/Navigation/PublicNavbar";
-import PublicFooter from "../../components/Navigation/PublicFooter";
+import LandingFooter from "../LandingPage/LandingFooter";
 
 const comparisonData = [
   {
@@ -63,14 +64,15 @@ const comparisonData = [
 ];
 
 const WhyForgeFlowPage = () => {
+  const { theme, toggleTheme } = usePublicTheme();
   const [postsPerWeek, setPostsPerWeek] = useState(4);
 
   // Time saved estimation based on manual formatting + scheduling vs ForgeFlow
   const hoursSavedPerMonth = (postsPerWeek * 1.5 * 4).toFixed(0);
 
   return (
-    <div className="min-h-screen bg-[#080D18] text-white selection:bg-cyan-500/30 selection:text-cyan-200">
-      <PublicNavbar />
+    <div id="forge-intro" data-theme={theme} className="ff-landing-theme public-inner-page min-h-screen bg-[var(--ff-bg)] text-[var(--ff-fg)]">
+      <PublicNavbar landing theme={theme} onToggleTheme={toggleTheme} />
 
       <main className="relative pt-28 sm:pt-36 overflow-hidden">
         {/* Glow ambient background */}
@@ -85,7 +87,7 @@ const WhyForgeFlowPage = () => {
 
             <h1 className="mt-8 text-4xl sm:text-6xl font-black tracking-tight leading-[1.1]">
               A unified LinkedIn workspace that replaces{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-violet-400 bg-clip-text text-transparent">
+              <span className="font-serif italic font-normal text-[var(--ff-accent-text)]">
                 tab juggling.
               </span>
             </h1>
@@ -306,7 +308,7 @@ const WhyForgeFlowPage = () => {
 
         {/* Final CTA */}
         <section className="px-5 py-20 sm:px-8">
-          <div className="mx-auto max-w-4xl rounded-2xl border border-cyan-500/30 bg-gradient-to-r from-cyan-950/40 to-slate-900 p-8 sm:p-12 text-center">
+          <div className="mx-auto max-w-4xl rounded-2xl border border-cyan-500/30 bg-[var(--ff-surface)] p-8 sm:p-12 text-center">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
               Ready to streamline your LinkedIn posting?
             </h2>
@@ -332,7 +334,7 @@ const WhyForgeFlowPage = () => {
         </section>
       </main>
 
-      <PublicFooter />
+      <LandingFooter />
     </div>
   );
 };

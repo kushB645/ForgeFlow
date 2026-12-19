@@ -1,255 +1,92 @@
-import { Link } from "react-router-dom";
-import {
-  FiArrowRight,
-  FiZap,
-  FiEye,
-  FiCalendar,
-  FiCheckCircle,
-  FiShield,
-  FiLayers,
-} from "react-icons/fi";
-import { HiSparkles } from "react-icons/hi";
-import PublicNavbar from "../../components/Navigation/PublicNavbar";
-import PublicFooter from "../../components/Navigation/PublicFooter";
+import { useState } from "react";
+import { FiArrowLeft, FiArrowRight, FiCalendar, FiGlobe, FiMessageSquare, FiThumbsUp } from "react-icons/fi";
+import PublicPageLayout from "../LandingPage/PublicPageLayout";
 
-const appWorkflowSteps = [
-  {
-    step: "01",
-    title: "Connect Your LinkedIn Profile",
-    subtitle: "Official 1-click OAuth integration",
-    icon: FiShield,
-    color: "from-cyan-500/20 to-cyan-500/5 text-cyan-400 border-cyan-500/30",
-    description:
-      "Head to your Settings page and connect your LinkedIn profile securely. ForgeFlow uses LinkedIn's official OAuth authorization—your password is never stored or requested.",
-    details: [
-      "1-click secure authentication with LinkedIn",
-      "Easily view your connected profile name and status",
-      "Disconnect or reconnect whenever you choose",
-    ],
-  },
-  {
-    step: "02",
-    title: "Create via AI Post or Custom Post",
-    subtitle: "Two flexible ways to craft your content",
-    icon: HiSparkles,
-    color: "from-violet-500/20 to-violet-500/5 text-violet-400 border-violet-500/30",
-    description:
-      "Choose your preferred creation mode depending on whether you want instant AI generation or full manual control:",
-    details: [
-      "AI Post: Choose your topic, audience, tone (Professional, Thought Leader, Casual, etc.), and custom instructions using Gemini AI",
-      "Custom Post: Write by hand in our rich text editor with bold, italics, bullet lists, and numbered lists",
-      "Upload image media and auto-generate or customize hashtags",
-      "Persistent auto-saving prevents draft loss",
-    ],
-  },
-  {
-    step: "03",
-    title: "Inspect the Live LinkedIn Preview",
-    subtitle: "See the exact post before it goes live",
-    icon: FiEye,
-    color: "from-emerald-500/20 to-emerald-500/5 text-emerald-400 border-emerald-500/30",
-    description:
-      "A real-time simulator renders your draft exactly as it will appear in LinkedIn's feed on both desktop and mobile devices.",
-    details: [
-      "Live word and character count tracking",
-      "Verify paragraph spacing and bullet formatting",
-      "Preview image attachment and hashtag styling",
-    ],
-  },
-  {
-    step: "04",
-    title: "Publish Now or Schedule for Later",
-    subtitle: "Automated Redis-backed queue dispatch",
-    icon: FiCalendar,
-    color: "from-amber-500/20 to-amber-500/5 text-amber-400 border-amber-500/30",
-    description:
-      "Ready to publish? Send it straight to LinkedIn with one click, or select your preferred date and time to queue it.",
-    details: [
-      "Publish instantly directly to your LinkedIn feed",
-      "Schedule posts for any future date and time",
-      "Automated backend queue publishes your post precisely on time",
-    ],
-  },
-  {
-    step: "05",
-    title: "Track in Content Library & Workspace",
-    subtitle: "Your unified content management hub",
-    icon: FiLayers,
-    color: "from-rose-500/20 to-rose-500/5 text-rose-400 border-rose-500/30",
-    description:
-      "Organize and manage your full content lifecycle across the Workspace dashboard and Content Library.",
-    details: [
-      "Workspace stats: total posts, drafts, scheduled, and published counts",
-      "Filter library by All, Drafts, Scheduled, or Published",
-      "Edit saved drafts, reschedule queued posts, or delete old content",
-    ],
-  },
+const steps = [
+  ["Write", "Edit the sample draft, then select Preview to see your words in the feed.", "Draft"],
+  ["Preview", "Check the line breaks and image together in a LinkedIn feed preview.", "LinkedIn preview"],
+  ["Schedule", "Choose a time for Monday and watch the entry in the sample library update.", "Scheduled"],
 ];
 
-const HowItWorksPage = () => {
+function PostDemo({ step, change, draft, setDraft, time, setTime }) {
   return (
-    <div className="min-h-screen bg-[#080D18] text-white selection:bg-cyan-500/30 selection:text-cyan-200">
-      <PublicNavbar />
-
-      <main className="relative pt-28 sm:pt-36 overflow-hidden">
-        {/* Glow ambient background */}
-        <div className="pointer-events-none absolute left-1/2 top-10 -z-0 h-[450px] w-[700px] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[130px]" />
-
-        {/* Hero Section */}
-        <section className="px-5 pb-16 sm:px-8">
-          <div className="mx-auto max-w-4xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold text-cyan-300">
-              <FiZap /> The Complete Walkthrough
-            </span>
-
-            <h1 className="mt-8 text-4xl sm:text-6xl font-black tracking-tight leading-[1.1]">
-              How ForgeFlow works from{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-violet-400 bg-clip-text text-transparent">
-                idea to published post.
-              </span>
-            </h1>
-
-            <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-400">
-              Here is the exact step-by-step workflow of how you create, preview, schedule, and publish LinkedIn content inside the ForgeFlow workspace.
-            </p>
-          </div>
-        </section>
-
-        {/* Real App Workflow Steps */}
-        <section className="border-t border-slate-800/80 bg-[#0B1220]/60 px-5 py-24 sm:px-8">
-          <div className="mx-auto max-w-5xl space-y-12">
-            {appWorkflowSteps.map((step) => {
-              const Icon = step.icon;
-              return (
-                <div
-                  key={step.step}
-                  className="rounded-2xl border border-slate-800 bg-[#0E1526] p-7 sm:p-10 transition hover:border-slate-700"
-                >
-                  <div className="grid gap-8 lg:grid-cols-12 items-center">
-                    <div className="lg:col-span-7 space-y-4">
-                      <div className="flex items-center gap-3">
-                        <span className="text-sm font-black text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 rounded-lg">
-                          STEP {step.step}
-                        </span>
-                        <span className="text-xs font-semibold text-slate-400">
-                          {step.subtitle}
-                        </span>
-                      </div>
-
-                      <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
-                        {step.title}
-                      </h3>
-
-                      <p className="text-sm sm:text-base leading-relaxed text-slate-400">
-                        {step.description}
-                      </p>
-
-                      <ul className="pt-2 space-y-2.5">
-                        {step.details.map((item, idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-300"
-                          >
-                            <FiCheckCircle className="text-cyan-400 shrink-0" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="lg:col-span-5 flex justify-center">
-                      <div className={`flex h-40 w-40 sm:h-48 sm:w-48 items-center justify-center rounded-3xl bg-gradient-to-br ${step.color} border shadow-2xl transition-transform hover:scale-105 duration-300`}>
-                        <Icon size={56} />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Visual Pipeline Topology */}
-        <section id="architecture" className="px-5 py-24 sm:px-8">
-          <div className="mx-auto max-w-6xl">
-            <div className="text-center max-w-2xl mx-auto">
-              <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
-                Data Flow
-              </span>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-white">
-                How the ForgeFlow Engine operates
-              </h2>
-            </div>
-
-            <div className="mt-14 rounded-2xl border border-slate-800 bg-[#0E1526] p-6 sm:p-10">
-              <div className="grid gap-4 md:grid-cols-5 text-center items-center">
-                <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-5 space-y-2">
-                  <span className="text-xs font-bold text-cyan-400">1. CREATION</span>
-                  <h4 className="font-bold text-white text-sm">AI or Manual Post</h4>
-                  <p className="text-[11px] text-slate-400 leading-tight">
-                    Gemini AI or Rich Editor with images
-                  </p>
-                </div>
-
-                <div className="hidden md:flex items-center justify-center text-slate-600 font-bold text-xl">
-                  &rarr;
-                </div>
-
-                <div className="rounded-xl border border-violet-500/30 bg-violet-500/10 p-5 space-y-2">
-                  <span className="text-xs font-bold text-violet-400">2. PREVIEW</span>
-                  <h4 className="font-bold text-white text-sm">LinkedIn Feed Simulation</h4>
-                  <p className="text-[11px] text-slate-400 leading-tight">
-                    Desktop & mobile verification
-                  </p>
-                </div>
-
-                <div className="hidden md:flex items-center justify-center text-slate-600 font-bold text-xl">
-                  &rarr;
-                </div>
-
-                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 space-y-2">
-                  <span className="text-xs font-bold text-emerald-400">3. PUBLISHING</span>
-                  <h4 className="font-bold text-white text-sm">Direct or Scheduled</h4>
-                  <p className="text-[11px] text-slate-400 leading-tight">
-                    Automated Redis queue to LinkedIn
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Final CTA */}
-        <section className="px-5 py-20 sm:px-8">
-          <div className="mx-auto max-w-4xl rounded-2xl border border-cyan-500/30 bg-gradient-to-r from-cyan-950/40 to-slate-900 p-8 sm:p-12 text-center">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-              Ready to write and schedule your next post?
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-slate-400">
-              Create your account now and see how much faster managing LinkedIn content can be.
-            </p>
-            <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                to="/register"
-                className="flex items-center gap-2 rounded-xl bg-cyan-400 px-7 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-300 transition"
-              >
-                <span>Get Started</span>
-                <FiArrowRight />
-              </Link>
-              <Link
-                to="/why"
-                className="rounded-xl border border-slate-700 bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:border-cyan-400 transition"
-              >
-                Why ForgeFlow
-              </Link>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <PublicFooter />
-    </div>
+    <section aria-label="Example post" className="mx-auto w-full max-w-xl rounded-3xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-4 shadow-xl sm:p-6">
+      <div className="mb-5 flex items-center justify-between font-mono text-xs uppercase tracking-widest">
+        <span aria-live="polite">{steps[step][2]}</span>
+        <span className="text-[var(--ff-accent-text)]">0{step + 1} / 03</span>
+      </div>
+      <div className="overflow-hidden rounded-xl bg-[var(--ff-bg)] text-[var(--ff-fg)] shadow-lg">
+        <div className="flex h-20 items-center gap-3 px-5">
+          {step === 0 ? <><strong>New post</strong><span className="ml-auto text-sm text-[var(--ff-fg-muted)]">Edit the sample</span></> :
+            <><span className="grid size-10 place-items-center rounded-full bg-[#414348] font-bold text-[#fff]">FF</span>
+              <div><strong>ForgeFlow</strong><div className="flex items-center gap-1 text-xs text-[var(--ff-fg-muted)]">Public <FiGlobe /></div></div>
+              <span className="ml-auto rounded bg-[#0a66c2] text-[#fff] px-1 font-bold text-white">in</span></>}
+        </div>
+        {step === 0 ? (
+          <textarea aria-label="Sample post text" maxLength={240} rows={4} value={draft}
+            onChange={event => setDraft(event.target.value)}
+            className="mx-[5%] mb-4 w-[90%] resize-y rounded-lg border border-[var(--ff-border-color)] bg-transparent p-3 leading-relaxed focus:outline-[var(--ff-accent-text)]" />
+        ) : <p className="whitespace-pre-wrap px-5 pb-5 leading-relaxed [overflow-wrap:anywhere]">{draft || "Your draft is empty."}</p>}
+        <div className="relative aspect-[2/1] overflow-hidden bg-gradient-to-br from-[#f2f3f4] to-[#adb3ba]">
+          <span className="absolute left-[6%] top-[24%] text-[#202225] font-serif text-[clamp(2rem,4vw,4rem)] italic leading-[.9] tracking-tighter">First<br />draft<span className="text-red-600">.</span></span>
+          <img src="/story/typewriter.png" alt="Vintage black typewriter" className="absolute right-[2%] top-[8%] w-[63%] -rotate-6 drop-shadow-xl" />
+        </div>
+        <div className="flex min-h-14 border-t border-[var(--ff-border-color)] items-center gap-3 px-5 text-sm">
+          {step === 0 && <>{draft.length} / 240<span className="ml-auto">1 image</span></>}
+          {step === 1 && <><FiThumbsUp /> Like <FiMessageSquare className="ml-4" /> Comment</>}
+          {step === 2 && <><FiCalendar /> Monday <input aria-label="Example publication time" type="time" className="rounded border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-1" value={time} onChange={event => setTime(event.target.value)} /> IST</>}
+        </div>
+      </div>
+      <div className="mt-5 flex items-center gap-3">
+        <span className="mr-auto text-sm text-[var(--ff-fg-muted)]">Example post</span>
+        <button aria-label="Previous step" onClick={() => change((step + 2) % 3)} className="rounded-full border border-[var(--ff-border-color)] p-3 hover:text-[var(--ff-accent-text)]"><FiArrowLeft /></button>
+        <button aria-label="Next step" onClick={() => change((step + 1) % 3)} className="rounded-full bg-[#ed5056] p-3 text-black"><FiArrowRight /></button>
+      </div>
+    </section>
   );
-};
+}
 
-export default HowItWorksPage;
+export default function HowItWorksPage() {
+  const [step, setStep] = useState(0);
+  const [draft, setDraft] = useState("I wrote my first draft on a typewriter.\nBy the third line, I’d stopped editing every word.");
+  const [time, setTime] = useState("09:00");
+  const library = [
+    ["Draft", "Three lessons from a design review", "Still editing"],
+    ["Scheduled", step === 2 ? draft || "Untitled draft" : "What changed after our first launch", "Monday · " + (time || "—") + " IST"],
+    ["Published", "A week of writing in public", "Friday · 10:00 AM IST"],
+  ];
+  const extra = (
+    <section className="mt-14 border-t border-[var(--ff-border-color)] pt-10">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Your post <em className="font-serif font-normal text-[var(--ff-accent-text)]">library.</em></h2>
+        <p className="text-sm text-[var(--ff-fg-muted)]">Sample posts · Changes stay in this demo</p>
+      </div>
+      <ul className="divide-y divide-[var(--ff-border-color)] rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] px-5">
+        {library.map(([status, title, date], i) => (
+          <li key={status} className="grid items-center gap-2 py-5 sm:grid-cols-[8rem_1fr_auto]">
+            <span className="flex items-center gap-2 text-sm"><span className={i === 1 ? "size-2 rounded-full bg-[#ed5056]" : "size-2 rounded-full bg-[var(--ff-fg-muted)]"} />{status}</span>
+            <strong className="line-clamp-2 break-words font-medium [overflow-wrap:anywhere]">{title}</strong>
+            <span className="text-sm text-[var(--ff-fg-muted)]">{date}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+  return (
+    <PublicPageLayout eyebrow="How it works" title="From idea" accent="to feed." extra={extra} visual={<PostDemo draft={draft} setDraft={setDraft} time={time} setTime={setTime} step={step} change={setStep} />}>
+      <div className="grid grid-cols-3 gap-2 lg:block">
+      {steps.map(([name, description], index) => (
+        <button key={name} aria-pressed={index === step} onClick={() => setStep(index)}
+          className="flex w-full flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-2 lg:gap-5 border-t border-[var(--ff-border-color)] py-4 text-left hover:text-[var(--ff-accent-text)] aria-pressed:border-[var(--ff-accent-text)] aria-pressed:text-[var(--ff-accent-text)]">
+          <span className="font-mono text-sm">0{index + 1}</span>
+          <span className="flex-1"><strong className="text-lg tracking-tight lg:text-2xl">{name}</strong>
+            <span className="mt-1 hidden lg:block text-sm leading-relaxed text-[var(--ff-fg-muted)]">{description}</span>
+          </span>
+          <FiArrowRight className="hidden lg:block" />
+        </button>
+      ))}
+      </div>
+      <p className="text-sm text-[var(--ff-fg-muted)] lg:hidden">{steps[step][1]}</p>
+    </PublicPageLayout>
+  );
+}
