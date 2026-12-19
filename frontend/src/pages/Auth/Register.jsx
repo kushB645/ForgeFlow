@@ -1,3 +1,4 @@
+import useAuthPaper from "./useAuthPaper";
 import AuthLayout from "./AuthLayout";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
@@ -5,12 +6,13 @@ import { registerUser } from "../../services/auth.service";
 import toast from "react-hot-toast";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 
+const entries = ["fullName", "username", "email", "password"];
+
 const Register = () => {
   const navigate = useNavigate();
 
   const [avatar, setAvatar] = useState(null);
 
-  const [showPassword, setShowPassword] = useState(false);
 
   const [form, setForm] = useState({
     fullName: "",
@@ -19,6 +21,7 @@ const Register = () => {
     password: "",
   });
 
+  const { entry, formProps, showPassword, togglePassword } = useAuthPaper(form, setForm, entries);
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
@@ -60,8 +63,8 @@ const Register = () => {
   };
 
   return (
-    <AuthLayout register>
-      <form onSubmit={handleSubmit}>
+    <AuthLayout register entry={entry}>
+      <form {...formProps} onSubmit={handleSubmit}>
         <div className="grid gap-x-3 lg:grid-cols-2">
         <div className="mb-4">
           <label
@@ -147,7 +150,7 @@ const Register = () => {
 
             <button
               type="button"
-              onClick={() => setShowPassword((prev) => !prev)}
+              onClick={togglePassword}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--ff-fg-muted)] transition hover:text-[var(--ff-accent-text)]"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >

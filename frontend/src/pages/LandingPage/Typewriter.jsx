@@ -5,7 +5,7 @@ import { FiVolume2, FiVolumeX } from "react-icons/fi";
 // Mixkit Mechanical typewriter hit (1365) and Typewriter classic return (1381).
 // https://mixkit.co/free-sound-effects/typewriter/
 // Paper slide (1530) https://mixkit.co/free-sound-effects/paper/
-function makeMechanism() {
+export function makeMechanism() {
   const context = new AudioContext({ latencyHint: "interactive" });
   const buffers = {};
   const output = context.createGain();
