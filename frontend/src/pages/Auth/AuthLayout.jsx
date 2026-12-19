@@ -58,6 +58,11 @@ export default function AuthLayout({ register = false, entry, children }) {
             {register ? "Start" : "Welcome"}{" "}
             <em className="font-serif font-normal text-[var(--ff-accent-text)] sm:block lg:[@media(max-height:720px)]:inline">{register ? "writing." : "back."}</em>
           </h1>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--ff-fg-muted)]">
+            Type on the typewriter to fill the form. Press{" "}
+            <kbd className="rounded border border-[var(--ff-border-color)] px-1.5 py-0.5 font-mono text-xs text-[var(--ff-fg)]">Enter</kbd>{" "}
+            to move to the next field.
+          </p>
           <AuthTypewriter entry={entry} onStrike={muted ? undefined : playKey} />
         </div>
         <div onKeyDown={event => {
