@@ -371,7 +371,7 @@ const Settings = () => {
 
         <p className="mt-2 text-slate-400">These actions cannot be undone.</p>
 
-        <div className="mt-6 flex gap-4">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <button
             onClick={handleDeleteAllDrafts}
             className="rounded-xl border border-red-500/30 px-5 py-3 text-[var(--ff-accent-text)] transition hover:bg-red-500/10"
@@ -464,7 +464,7 @@ const Settings = () => {
               </div>
 
               {/* Buttons */}
-              <div className="flex gap-3 pt-2">
+              <div className="flex flex-col gap-3 sm:flex-row pt-2">
                 <button
                   type="button"
                   onClick={() => setIsPasswordOpen(false)}
@@ -510,7 +510,7 @@ const Settings = () => {
               />
             </div>
 
-            <div className="mt-6 flex gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <button
                 onClick={() => setIsDeleteAccountOpen(false)}
                 className="flex-1 rounded-xl border border-[var(--ff-border-color)] px-4 py-3 font-semibold text-slate-300 transition hover:bg-[var(--ff-surface-inset)]"
@@ -643,7 +643,7 @@ const Settings = () => {
             </div>
 
             {/* Buttons */}
-            <div className="mt-7 flex gap-3">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <button
                 onClick={() => setIsAIModalOpen(false)}
                 className="flex-1 rounded-xl border border-[var(--ff-border-color)] px-4 py-3 font-semibold text-slate-300 transition hover:bg-[var(--ff-surface-inset)]"
@@ -779,7 +779,7 @@ const Settings = () => {
             </div>
 
             {/* Buttons */}
-            <div className="mt-7 flex gap-3">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <button
                 onClick={() => setIsNotificationModalOpen(false)}
                 className="flex-1 rounded-xl border border-[var(--ff-border-color)] px-4 py-3 font-semibold text-slate-300 transition hover:bg-[var(--ff-surface-inset)]"

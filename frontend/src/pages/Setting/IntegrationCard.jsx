@@ -24,11 +24,11 @@ const IntegrationCard = ({
     : "Unknown";
 
   return (
-    <div className="rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-6 transition-all duration-300 hover:border-[#ed5056]/30">
+    <div className="rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-4 sm:p-6 transition-all duration-300 hover:border-[#ed5056]/30">
       {/* Header */}
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#0077B5]/15 text-[var(--ff-linkedin)]">
+      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row">
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="flex h-10 w-10 shrink-0 sm:h-14 sm:w-14 items-center justify-center rounded-xl bg-[#0077B5]/15 text-[var(--ff-linkedin)]">
             <FiLinkedin size={28} />
           </div>
 
@@ -59,17 +59,17 @@ const IntegrationCard = ({
 
       {/* Loading */}
       {loading ? (
-        <div className="mt-8 rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 p-6">
+        <div className="mt-8 rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 p-4 sm:p-6">
           <div className="h-4 w-40 animate-pulse rounded bg-[var(--ff-surface-inset)]" />
 
-          <div className="mt-3 h-3 w-56 animate-pulse rounded bg-[var(--ff-surface-inset)]" />
+          <div className="mt-3 h-3 w-56 max-w-full animate-pulse rounded bg-[var(--ff-surface-inset)]" />
 
           <div className="mt-6 h-3 w-32 animate-pulse rounded bg-[var(--ff-surface-inset)]" />
         </div>
       ) : connected ? (
         <>
           {/* Account */}
-          <div className="mt-8 flex items-center gap-4 rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 p-4">
+          <div className="mt-8 flex flex-wrap items-center gap-4 rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 p-4">
             {account?.profilePicture ? (
               <img
                 src={account.profilePicture}
@@ -98,7 +98,7 @@ const IntegrationCard = ({
           </div>
 
           {/* Token information */}
-          <div className="mt-4 grid grid-cols-2 gap-4">
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 p-4">
               <p className="text-sm text-slate-400">Connection Status</p>
 
@@ -160,7 +160,7 @@ const IntegrationCard = ({
       ) : (
         <>
           {/* Not Connected */}
-          <div className="mt-8 rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 p-6 text-center">
+          <div className="mt-8 rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]/50 p-4 sm:p-6 text-center">
             <FiLinkedin className="mx-auto text-4xl text-[var(--ff-fg-muted)]" />
 
             <h3 className="mt-4 text-lg font-semibold text-white">

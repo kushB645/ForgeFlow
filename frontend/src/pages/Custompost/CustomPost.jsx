@@ -213,7 +213,7 @@ const CustomPost = () => {
       <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 lg:grid-cols-12 lg:gap-8">
         {/* Editor */}
         <div className="min-w-0 lg:col-span-7">
-          <div className="h-[550px] sm:h-[600px] lg:h-[650px]">
+          <div className="h-[680px] sm:h-[600px] lg:h-[650px]">
             <RichTextEditor
               title={title}
               setTitle={setTitle}
@@ -229,7 +229,7 @@ const CustomPost = () => {
 
         {/* Preview */}
         <div className="min-w-0 lg:col-span-5">
-          <div className="h-[550px] sm:h-[600px] lg:h-[650px]">
+          <div className="sm:h-[600px] lg:h-[650px]">
             <LinkedInPreview
               title={title}
               content={content}

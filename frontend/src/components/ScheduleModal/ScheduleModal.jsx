@@ -93,7 +93,7 @@ const ScheduleModal = ({
         </div>
 
         {/* Buttons */}
-        <div className="mt-8 flex justify-end gap-3">
+        <div className="mt-8 flex flex-col-reverse sm:flex-row justify-end gap-3">
           <button
             onClick={onClose}
             className="rounded-xl border border-[var(--ff-border-color)] px-5 py-3 text-slate-300 transition hover:border-red-500 hover:text-[var(--ff-accent-text)]"

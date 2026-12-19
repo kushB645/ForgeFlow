@@ -23,7 +23,7 @@ function PostDemo({ step, change, draft, setDraft, time, setTime }) {
               <span className="ml-auto rounded bg-[#0a66c2] text-[#fff] px-1 font-bold text-white">in</span></>}
         </div>
         {step === 0 ? (
-          <textarea aria-label="Sample post text" maxLength={240} rows={4} value={draft}
+          <textarea aria-label="Sample post text" maxLength={240} rows={5} value={draft}
             onChange={event => setDraft(event.target.value)}
             className="mx-[5%] mb-4 w-[90%] resize-y rounded-lg border border-[var(--ff-border-color)] bg-transparent p-3 leading-relaxed focus:outline-[var(--ff-accent-text)]" />
         ) : <p className="whitespace-pre-wrap px-5 pb-5 leading-relaxed [overflow-wrap:anywhere]">{draft || "Your draft is empty."}</p>}
@@ -31,7 +31,7 @@ function PostDemo({ step, change, draft, setDraft, time, setTime }) {
           <span className="absolute left-[6%] top-[24%] text-[#202225] font-serif text-[clamp(2rem,4vw,4rem)] italic leading-[.9] tracking-tighter">First<br />draft<span className="text-red-600">.</span></span>
           <img src="/story/typewriter.png" alt="Vintage black typewriter" className="absolute right-[2%] top-[8%] w-[63%] -rotate-6 drop-shadow-xl" />
         </div>
-        <div className="flex min-h-14 border-t border-[var(--ff-border-color)] items-center gap-3 px-5 text-sm">
+        <div className="flex flex-wrap py-2 min-h-14 border-t border-[var(--ff-border-color)] items-center gap-3 px-5 text-sm">
           {step === 0 && <>{draft.length} / 240<span className="ml-auto">1 image</span></>}
           {step === 1 && <><FiThumbsUp /> Like <FiMessageSquare className="ml-4" /> Comment</>}
           {step === 2 && <><FiCalendar /> Monday <input aria-label="Example publication time" type="time" className="rounded border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-1" value={time} onChange={event => setTime(event.target.value)} /> IST</>}

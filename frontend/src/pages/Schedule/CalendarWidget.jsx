@@ -98,7 +98,7 @@ const CalendarWidget = ({ posts }) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-7 gap-2 text-center text-xs uppercase tracking-wide text-[var(--ff-fg-muted)]">
+      <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-xs uppercase tracking-wide text-[var(--ff-fg-muted)]">
         {days.map((day) => (
           <div key={day}>{day}</div>
         ))}
@@ -106,7 +106,7 @@ const CalendarWidget = ({ posts }) => {
 
       <div
         key={`${currentMonth}-${currentYear}`}
-        className="mt-4 grid grid-cols-7 gap-2 animate-fade"
+        className="mt-4 grid grid-cols-7 gap-1 sm:gap-2 animate-fade"
       >
         {calendarDays.map((date, index) => {
           const isToday =
@@ -119,7 +119,7 @@ const CalendarWidget = ({ posts }) => {
           return (
             <div
               key={index}
-              className={`aspect-square rounded-xl border transition-all duration-300 ${
+              className={`min-h-12 rounded-lg sm:aspect-square sm:rounded-xl border transition-all duration-300 ${
                 date
                   ? "border-[var(--ff-border-color)] bg-[var(--ff-bg)] hover:border-[#ed5056]/50 hover:bg-[var(--ff-surface-inset)]"
                   : "border-transparent bg-transparent"
@@ -135,13 +135,13 @@ const CalendarWidget = ({ posts }) => {
                     {date}
                   </span>
 
-                  <div className="mt-2 flex items-center gap-1">
+                  <div className="mt-0.5 flex min-h-3 items-center gap-0.5">
                     {isToday && (
-                      <span className="h-2 w-2 rounded-full bg-emerald-400"></span>
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
                     )}
 
                     {totalScheduled > 0 && (
-                      <span className="rounded-full bg-[#ed5056] px-1.5 py-0.5 text-[10px] font-semibold text-[#191b1e]">
+                      <span className="rounded-full bg-[#ed5056] px-1 text-[10px] leading-3 font-semibold text-[#191b1e]">
                         {totalScheduled}
                       </span>
                     )}
@@ -153,7 +153,7 @@ const CalendarWidget = ({ posts }) => {
         })}
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-[var(--ff-border-color)] pt-6 text-sm">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ff-border-color)] pt-6 text-sm">
         <div className="flex items-center gap-2">
           <span className="h-3 w-3 rounded-full bg-[#ed5056]"></span>
           <span className="text-slate-400">Scheduled Post</span>

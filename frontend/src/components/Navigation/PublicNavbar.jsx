@@ -63,18 +63,18 @@ const PublicNavbar = ({ theme = "dark", onToggleTheme, landing = false }) => {
 
   return (
     <header className={`fixed top-3 left-3 right-3 z-50 rounded-2xl border shadow-[0_16px_48px_#0005] backdrop-blur-xl motion-safe:animate-[ff-nav-enter_650ms_cubic-bezier(.2,.8,.2,1)_both] sm:top-5 sm:left-6 sm:right-6 ${landing ? "border-[color:var(--ff-border-color)] bg-[var(--ff-bg)]/70" : "border-slate-800/80 bg-[var(--ff-surface)]/80 transition-all duration-300"}`}>
-      <div className={`mx-auto flex h-16 items-center justify-between px-4 sm:h-18 sm:px-6 ${landing ? "max-w-[90rem] sm:px-9 lg:px-14" : "max-w-7xl sm:px-8"}`}>
+      <div className={`mx-auto flex h-16 items-center justify-between gap-2 px-2.5 sm:h-18 sm:px-6 ${landing ? "max-w-[90rem] sm:px-4 lg:px-14" : "max-w-7xl sm:px-8"}`}>
         {/* Brand Logo */}
         <Link
           to="/"
-          className="group flex items-center gap-3 max-[380px]:gap-1 transition-transform duration-200 hover:scale-[1.02]"
+          className="group flex items-center gap-1 sm:gap-3 transition-transform duration-200 hover:scale-[1.02]"
         >
           <img
             src={logo}
             alt="ForgeFlow Logo"
-            className="ff-theme-brand-mark h-10 w-10 sm:h-11 sm:w-11 object-contain drop-shadow-[0_2px_10px_rgba(227,74,79,0.25)] transition-transform duration-200 group-hover:scale-105"
+            className="ff-theme-brand-mark hidden min-[360px]:block h-8 w-8 sm:h-11 sm:w-11 object-contain drop-shadow-[0_2px_10px_rgba(227,74,79,0.25)] transition-transform duration-200 group-hover:scale-105"
           />
-          <span className="text-2xl max-[380px]:text-base font-bold tracking-tight text-white">
+          <span className="text-lg sm:text-2xl font-bold tracking-tight text-white">
             Forge<span className="text-cyan-400">Flow</span>
           </span>
         </Link>
@@ -115,7 +115,7 @@ const PublicNavbar = ({ theme = "dark", onToggleTheme, landing = false }) => {
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden items-center gap-3 sm:flex">
+        <div className="hidden items-center gap-1 sm:flex lg:gap-3">
           <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
           <Link
             to="/login"
@@ -142,7 +142,7 @@ const PublicNavbar = ({ theme = "dark", onToggleTheme, landing = false }) => {
           />
           <Link
             to="/register"
-            className="rounded-lg bg-cyan-400 px-3.5 py-1.5 text-xs font-semibold text-slate-950 sm:hidden"
+            className="inline-flex min-h-10 items-center rounded-lg bg-[#ed5056] px-3 text-sm font-semibold text-[#191b1e] sm:hidden"
           >
             Join
           </Link>
@@ -160,7 +160,7 @@ const PublicNavbar = ({ theme = "dark", onToggleTheme, landing = false }) => {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="border-b border-slate-800 bg-[var(--ff-surface)]/95 px-6 py-6 backdrop-blur-2xl lg:hidden animate-fade">
+        <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-b-2xl border-b border-slate-800 bg-[var(--ff-surface)]/95 px-3 py-3 backdrop-blur-2xl lg:hidden animate-fade">
           <div className="flex flex-col space-y-2">
             {navLinks.map((link) => {
               if (link.isHash) {

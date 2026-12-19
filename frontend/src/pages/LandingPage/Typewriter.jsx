@@ -90,7 +90,7 @@ export function SoundSwitch({ sound }) {
   const Icon = on ? FiVolume2 : FiVolumeX;
   return (
     <button type="button" onClick={toggle} aria-label="Typewriter sound" aria-pressed={on}
-      className="absolute right-3 bottom-[4.6rem] z-10 flex cursor-pointer items-center gap-2 rounded-full border border-[var(--ff-border-color)] bg-[var(--ff-surface)] px-3 py-2 text-xs text-[var(--ff-fg)] hover:border-[#e34a4f] sm:right-8 sm:bottom-[6%] sm:mb-1">
+      className="absolute right-3 bottom-[calc(4%+3.5rem)] z-10 flex cursor-pointer items-center gap-2 rounded-full border border-[var(--ff-border-color)] bg-[var(--ff-surface)] px-3 py-2 text-xs text-[var(--ff-fg)] hover:border-[#e34a4f] sm:right-8 sm:bottom-[6%] sm:mb-1">
       <Icon size={16} className={on ? "text-[var(--ff-accent-text)]" : ""} />
       <span className="hidden sm:inline sm:text-xs">{failed ? "Retry sound" : on ? "Sound on" : "Sound off"}</span>
     </button>

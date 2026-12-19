@@ -65,11 +65,11 @@ const ProfileCard = () => {
   return (
     <>
       {/* Profile Card */}
-      <div className="rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-8">
+      <div className="rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-4 sm:p-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
 
           {/* Left */}
-          <div className="flex items-center gap-6">
+          <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
 
             {/* Avatar */}
             <img
@@ -78,12 +78,12 @@ const ProfileCard = () => {
                 "https://res.cloudinary.com/dbszrqojn/image/upload/v1785848370/download_yelfn0.jpg"
               }
               alt="avatar"
-              className="h-24 w-24 rounded-full object-cover"
+              className="h-16 w-16 shrink-0 sm:h-24 sm:w-24 rounded-full object-cover"
             />
 
             {/* Info */}
             <div>
-              <h2 className="text-3xl font-bold text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white">
                 {user?.fullName}
               </h2>
 
@@ -91,19 +91,19 @@ const ProfileCard = () => {
                 @{user?.username}
               </p>
 
-              <div className="mt-5 flex flex-wrap gap-6 text-sm text-slate-400">
+              <div className="mt-3 flex flex-wrap gap-3 sm:gap-6 text-sm text-slate-400">
 
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 items-center gap-2 [&>svg]:shrink-0">
                   <FiMail className="text-[var(--ff-accent-text)]" />
                   {user?.email}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 items-center gap-2 [&>svg]:shrink-0">
                   <FiMapPin className="text-[var(--ff-accent-text)]" />
                   {user?.location || "Member"}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 items-center gap-2 [&>svg]:shrink-0">
                   <FiCalendar className="text-[var(--ff-accent-text)]" />
                   {user?.memberSince || "ForgeFlow User"}
                 </div>

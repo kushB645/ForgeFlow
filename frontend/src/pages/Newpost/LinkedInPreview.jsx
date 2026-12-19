@@ -22,7 +22,7 @@ const LinkedInPreview = ({ formData }) => {
   }, [formData.media]);
 
   return (
-    <section className="sticky top-24 rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] shadow-lg">
+    <section className="lg:sticky lg:top-24 rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] shadow-lg">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[var(--ff-border-color)] px-6 py-4">
         <div>
@@ -38,7 +38,7 @@ const LinkedInPreview = ({ formData }) => {
         </span>
       </div>
 
-      <div className="p-6">
+      <div className="p-3 sm:p-6">
         <div className="overflow-hidden rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-bg)]">
           {/* Profile */}
           <div className="border-b border-[var(--ff-border-color)] p-5">
@@ -65,7 +65,7 @@ const LinkedInPreview = ({ formData }) => {
 
           {/* Scrollable Post */}
           <div className="relative">
-            <div className="h-[330px] overflow-y-auto scrollbar-hide px-5 py-5">
+            <div className="min-h-36 lg:h-[330px] lg:overflow-y-auto scrollbar-hide px-5 py-5">
               <div className="space-y-6">
                 {previewUrl && (
                   <img
@@ -93,7 +93,7 @@ const LinkedInPreview = ({ formData }) => {
 
           {/* Footer */}
           <div className="border-t border-[var(--ff-border-color)]">
-            <div className="grid grid-cols-4">
+            <div className="grid grid-cols-2 min-[440px]:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
               <button className="py-3 text-sm text-slate-400 hover:bg-[var(--ff-surface-inset)]">
                 👍 Like
               </button>

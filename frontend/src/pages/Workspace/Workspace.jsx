@@ -64,7 +64,7 @@ const Workspace = () => {
 
   return (
     <div className="space-y-6">
-      <section className="relative isolate flex min-h-44 items-center overflow-hidden rounded-3xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] px-6 py-8 sm:px-9">
+      <section className="relative isolate flex min-h-32 sm:min-h-44 items-center overflow-hidden rounded-3xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] px-4 py-5 sm:px-9">
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(var(--ff-border-color)_1px,transparent_1px)] bg-[size:16px_16px] [mask-image:linear-gradient(to_left,black,transparent)]" />
         <div>
           <p className="mb-3 font-mono text-xs uppercase tracking-[.22em] text-[var(--ff-accent-text)]">ForgeFlow / Workspace</p>
@@ -151,24 +151,24 @@ const Workspace = () => {
               recentPosts.map((post) => (
                 <div
                   key={post._id}
-                  className="group relative flex items-center rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] px-6 py-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#ed5056]/40 hover:bg-[var(--ff-surface-raised)] hover:shadow-lg hover:shadow-[#ed5056]/10"
+                  className="group relative flex items-center rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] px-3 py-4 sm:px-6 sm:py-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#ed5056]/40 hover:bg-[var(--ff-surface-raised)] hover:shadow-lg hover:shadow-[#ed5056]/10"
                 >
                   {/* Image */}
                   {post.media?.[0]?.url ? (
                     <img
                       src={post.media[0].url}
                       alt="Post media"
-                      className="h-20 w-20 shrink-0 rounded-2xl object-cover md:h-16 md:w-16 lg:h-20 lg:w-20"
+                      className="h-12 w-12 shrink-0 rounded-2xl object-cover md:h-16 md:w-16 lg:h-20 lg:w-20"
                     />
                   ) : (
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[var(--ff-surface-inset)] text-xs text-[var(--ff-fg-muted)] md:h-16 md:w-16 lg:h-20 lg:w-20">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--ff-surface-inset)] text-xs text-[var(--ff-fg-muted)] md:h-16 md:w-16 lg:h-20 lg:w-20">
                       No Image
                     </div>
                   )}
 
                   {/* Content */}
                   <div className="ml-4 min-w-0 flex-1 sm:pr-32">
-                    <h3 className="pr-8 text-lg font-semibold leading-6 text-white lg:pr-0 lg:text-xl">
+                    <h3 className="pr-8 text-base font-semibold leading-6 text-white lg:pr-0 lg:text-xl">
                       {post.content?.slice(0, 50)}
                       {post.content?.length > 50 ? "..." : ""}
                     </h3>

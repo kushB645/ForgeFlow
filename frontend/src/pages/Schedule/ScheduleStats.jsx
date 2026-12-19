@@ -48,25 +48,25 @@ const ScheduleStats = ({ posts }) => {
     },
   ];
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-4">
       {stats.map((item) => (
         <div
           key={item.title}
-          className="group rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#ed5056]/40 hover:shadow-xl"
+          className="group rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-3 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#ed5056]/40 hover:shadow-xl"
         >
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-slate-400">{item.title}</p>
+              <p className="text-xs sm:text-sm text-slate-400">{item.title}</p>
 
-              <h2 className="mt-3 text-4xl font-bold text-white">
+              <h2 className="mt-2 text-2xl sm:text-4xl font-bold text-white">
                 {item.value}
               </h2>
 
-              <p className="mt-2 text-sm text-[var(--ff-fg-muted)]">{item.subtitle}</p>
+              <p className="hidden sm:block mt-2 text-sm text-[var(--ff-fg-muted)]">{item.subtitle}</p>
             </div>
 
             <div
-              className={`flex h-12 w-12 items-center justify-center rounded-xl ${item.bg} ${item.color}`}
+              className={`hidden sm:flex h-12 w-12 items-center justify-center rounded-xl ${item.bg} ${item.color}`}
             >
               {item.icon}
             </div>

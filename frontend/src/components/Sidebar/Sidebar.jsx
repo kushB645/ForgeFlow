@@ -56,7 +56,7 @@ const Sidebar = ({ isOpen, onClose, theme, onToggleTheme }) => {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col overflow-y-auto border-r border-[var(--ff-border-color)] bg-[var(--ff-surface)] lg:inset-y-4 lg:left-4 lg:w-60 lg:rounded-3xl lg:border lg:shadow-lg transition-transform duration-300 ease-in-out ${
+        className={`fixed inset-y-0 left-0 overscroll-contain pb-[env(safe-area-inset-bottom)] z-50 flex w-64 flex-col overflow-y-auto border-r border-[var(--ff-border-color)] bg-[var(--ff-surface)] lg:inset-y-4 lg:left-4 lg:w-60 lg:rounded-3xl lg:border lg:shadow-lg transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         } lg:translate-x-0`}
       >

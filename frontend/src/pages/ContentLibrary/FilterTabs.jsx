@@ -42,7 +42,7 @@ const FilterTabs = ({
   return (
     <div className="relative flex w-full flex-wrap items-center gap-2 sm:gap-3 lg:w-auto lg:flex-nowrap lg:gap-4">
       {/* Status Tabs */}
-      <div className="flex min-w-0 flex-1 rounded-xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-1 sm:flex-none">
+      <div className="flex min-w-0 basis-full rounded-xl sm:basis-auto border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-1 sm:flex-none">
         {statusFilters.map((filter) => {
           const isActive = activeFilter === filter.value;
 
@@ -50,7 +50,7 @@ const FilterTabs = ({
             <button
               key={filter.value}
               onClick={() => onFilterChange(filter.value)}
-              className={`flex-1 rounded-lg px-2.5 py-2 text-xs transition sm:flex-none sm:px-4 sm:text-sm lg:px-5 ${
+              className={`min-h-10 flex-1 rounded-lg px-1 py-2 text-xs transition sm:flex-none sm:px-4 sm:text-sm lg:px-5 ${
                 isActive
                   ? "bg-[var(--ff-surface-inset)] text-white"
                   : "text-slate-400 hover:text-white"
@@ -65,7 +65,7 @@ const FilterTabs = ({
       {/* Filters Button */}
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs text-white transition sm:px-4 sm:text-sm lg:px-5 ${
+        className={`ml-auto flex min-h-10 shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs text-white transition sm:px-4 sm:text-sm lg:px-5 ${
           isOpen
             ? "border-[#ed5056] bg-[#ed5056]/10 text-[var(--ff-accent-text)]"
             : "border-[var(--ff-border-color)] hover:border-[#ed5056]"
@@ -77,7 +77,7 @@ const FilterTabs = ({
 
       {/* Filter Dropdown */}
       {isOpen && (
-        <div className="absolute right-0 top-full z-50 mt-3 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-5 shadow-2xl sm:w-80 lg:w-80">
+        <div className="absolute right-0 top-full z-50 max-h-[60dvh] overflow-y-auto overscroll-contain mt-3 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-5 shadow-2xl sm:w-80 lg:w-80">
           {/* Header */}
           <div className="mb-5 flex items-center justify-between">
             <div>

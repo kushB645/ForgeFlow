@@ -9,14 +9,14 @@ const SettingCard = ({
   onClick,
 }) => {
   return (
-    <div className="group rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#ed5056]/40">
+    <div className="group rounded-2xl border border-[var(--ff-border-color)] bg-[var(--ff-surface)] p-4 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#ed5056]/40">
       {/* Header */}
       <div className="flex items-start gap-4">
-        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#ed5056]/10 text-[var(--ff-accent-text)]">
+        <div className="flex h-10 w-10 shrink-0 sm:h-14 sm:w-14 items-center justify-center rounded-xl bg-[#ed5056]/10 text-[var(--ff-accent-text)]">
           {icon}
         </div>
 
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <h2 className="text-xl font-bold text-white">
             {title}
           </h2>
