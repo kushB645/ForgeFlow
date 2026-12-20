@@ -70,7 +70,7 @@ const Workspace = () => {
           <p className="mb-3 font-mono text-xs uppercase tracking-[.22em] text-[var(--ff-accent-text)]">ForgeFlow / Workspace</p>
           <h1 className="text-4xl font-semibold leading-tight tracking-[-.055em] sm:text-5xl">Your writing <em className="font-serif font-normal text-[var(--ff-accent-text)]">desk.</em></h1>
         </div>
-        <img src="/story/typewriter.png" alt="" className="absolute right-[4%] top-2 -z-10 hidden w-[32%] max-w-60 -rotate-6 drop-shadow-xl md:block" />
+        <img src="/story/typewriter.webp" alt="" className="absolute right-[4%] top-2 -z-10 hidden w-[32%] max-w-60 -rotate-6 drop-shadow-xl md:block" />
       </section>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         <StatCard title="Total Posts" value={stats.totalPosts} />

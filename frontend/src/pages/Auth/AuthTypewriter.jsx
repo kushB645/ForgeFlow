@@ -74,7 +74,7 @@ export default function AuthTypewriter({ onStrike, entry }) {
         className="relative z-10 mx-auto block h-[20cqw] w-[56%] resize-none bg-gradient-to-b from-[#fffefa] to-[#dddcd8] px-[3cqw] pt-[2cqw] pb-[3cqw] font-mono text-[clamp(12px,3.2cqw,17px)] leading-tight text-[#242629] caret-[#c32329] shadow-lg outline-none placeholder:text-[#646466] focus-visible:ring-1 focus-visible:ring-[#ed5056] [scrollbar-width:none]" />
       )}
       <div className="relative -mt-[6%]">
-        <img src="/story/typewriter.png" draggable={false} alt="" className="pointer-events-none relative z-20 w-full drop-shadow-xl" />
+        <img src="/story/typewriter.webp" draggable={false} alt="" className="pointer-events-none relative z-20 w-full drop-shadow-xl" />
         {rows.map(([letters, x, dx, y]) => [...letters].map((letter, index) => (
           <button key={letter} type="button" tabIndex={-1} aria-label={letter === " " ? "Space" : letter}
             ref={node => { if (node) keys.current.set(letter, node); else keys.current.delete(letter); }}

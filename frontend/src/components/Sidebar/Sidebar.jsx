@@ -2,7 +2,7 @@ import { ThemeToggle } from "../Navigation/PublicNavbar";
 import { useAuth } from "../../context/AuthContext";
 import { logoutUser } from "../../services/auth.service";
 import { useNavigate, NavLink } from "react-router-dom";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo.webp";
 
 import {
   FiGrid,

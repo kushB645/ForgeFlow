@@ -29,7 +29,7 @@ function PostDemo({ step, change, draft, setDraft, time, setTime }) {
         ) : <p className="whitespace-pre-wrap px-5 pb-5 leading-relaxed [overflow-wrap:anywhere]">{draft || "Your draft is empty."}</p>}
         <div className="relative aspect-[2/1] overflow-hidden bg-gradient-to-br from-[#f2f3f4] to-[#adb3ba]">
           <span className="absolute left-[6%] top-[24%] text-[#202225] font-serif text-[clamp(2rem,4vw,4rem)] italic leading-[.9] tracking-tighter">First<br />draft<span className="text-red-600">.</span></span>
-          <img src="/story/typewriter.png" alt="Vintage black typewriter" className="absolute right-[2%] top-[8%] w-[63%] -rotate-6 drop-shadow-xl" />
+          <img src="/story/typewriter.webp" alt="Vintage black typewriter" className="absolute right-[2%] top-[8%] w-[63%] -rotate-6 drop-shadow-xl" />
         </div>
         <div className="flex flex-wrap py-2 min-h-14 border-t border-[var(--ff-border-color)] items-center gap-3 px-5 text-sm">
           {step === 0 && <>{draft.length} / 240<span className="ml-auto">1 image</span></>}

@@ -360,7 +360,7 @@ function PostScene({ progress, still = false, sound }) {
             </motion.div>
           </motion.div>
           {!still && <motion.div style={{ opacity: bail, y: rig.exit, top: rig.bottom }} className="absolute inset-x-0 z-10">
-            <div className="absolute bottom-0 left-0 aspect-[850/167] w-full bg-[url('/story/typewriter.png')] bg-[length:180.706%_auto] bg-[position:51.75%_top] [clip-path:polygon(0_57%,16%_57%,16%_47%,25%_47%,25%_57%,77%_57%,77%_47%,86%_47%,86%_57%,100%_57%,100%_67%,86%_67%,86%_76%,77%_76%,77%_67%,25%_67%,25%_76%,16%_76%,16%_67%,0_67%)]" />
+            <div className="absolute bottom-0 left-0 aspect-[850/167] w-full bg-[url('/story/typewriter.webp')] bg-[length:180.706%_auto] bg-[position:51.75%_top] [clip-path:polygon(0_57%,16%_57%,16%_47%,25%_47%,25%_57%,77%_57%,77%_47%,86%_47%,86%_57%,100%_57%,100%_67%,86%_67%,86%_76%,77%_76%,77%_67%,25%_67%,25%_76%,16%_76%,16%_67%,0_67%)]" />
           </motion.div>}
           <motion.div style={{ opacity: masthead }} className="absolute inset-x-5 top-5 flex justify-between border-b border-[#31333755] pb-2 font-mono text-xs tracking-widest text-[#34363a]"><b>FORGEFLOW</b><span>01 / DRAFT</span></motion.div>
           <motion.div style={{ opacity: card }} className="relative mb-3 flex h-10 items-center gap-3 text-sm">

@@ -37,7 +37,7 @@ function FreePlan() {
         <h2 className="flex justify-between border-b border-black/30 pb-[1cqw] font-mono text-[2.4cqw] font-bold uppercase tracking-widest">ForgeFlow <span className="text-[#b32228]">Free</span></h2>
         <p className="text-[16cqw] font-semibold leading-tight tracking-tighter">₹0</p>
       </div>
-      <img src="/story/typewriter.png" alt="" className="absolute bottom-0 w-full drop-shadow-xl" />
+      <img src="/story/typewriter.webp" alt="" className="absolute bottom-0 w-full drop-shadow-xl" />
     </div>
   );
 }

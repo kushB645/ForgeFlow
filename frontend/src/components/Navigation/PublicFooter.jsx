@@ -18,7 +18,7 @@ import {
   FiArrowRight,
 } from "react-icons/fi";
 import toast from "react-hot-toast";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo.webp";
 
 /* ─────────────────────────────────────────────
    Animation variants

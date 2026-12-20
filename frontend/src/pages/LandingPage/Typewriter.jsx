@@ -149,12 +149,12 @@ export function Keyboard({ position, platenX, sound }) {
   return (
     <div className="relative h-[1024px] w-[1536px]">
       {/* Separate the moving platen and return lever from the fixed chassis. */}
-      <motion.img style={{ x: platenX }} src="/story/typewriter.png" alt="" fetchPriority="high"
+      <motion.img style={{ x: platenX }} src="/story/typewriter.webp" alt="" fetchPriority="high"
         className="absolute inset-0 size-full [clip-path:polygon(0_0,100%_0,100%_26%,88%_26%,86%_18%,17%_18%,16%_26%,11%_26%,7%_42%,0_42%)]" />
       <img className="absolute inset-0 size-full [clip-path:polygon(9%_100%,13%_35%,16%_25%,17%_18%,86%_18%,89%_30%,95%_100%)]"
-        src="/story/typewriter.png" alt="" />
+        src="/story/typewriter.webp" alt="" />
       <div ref={well} className="absolute h-[57px] bg-[#100e0c] opacity-0">
-        <div ref={cap} className="size-full rounded-[inherit] bg-[url('/story/typewriter.png')] shadow-[0_5px_6px_#000a]" />
+        <div ref={cap} className="size-full rounded-[inherit] bg-[url('/story/typewriter.webp')] shadow-[0_5px_6px_#000a]" />
       </div>
       <div ref={hammer} className="absolute top-[178px] left-[772px] h-[294px] w-4 origin-bottom bg-[linear-gradient(90deg,#423e3c,#eee9de,#504d47)] opacity-0 before:absolute before:-left-2 before:h-9 before:w-8 before:rounded before:bg-[#938e87]" />
     </div>

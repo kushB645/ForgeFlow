@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiMenu, FiX, FiArrowRight, FiMoon, FiSun } from "react-icons/fi";
 import { HiSparkles } from "react-icons/hi";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo.webp";
 
 export const ThemeToggle = ({ theme, onToggleTheme, compact = false, className = "" }) => {
   if (!onToggleTheme) return null;

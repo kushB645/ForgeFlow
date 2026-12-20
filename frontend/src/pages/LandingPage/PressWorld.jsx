@@ -20,7 +20,7 @@ const shots = [
 ];
 
 export const pressArtwork = {
-  src: "/story/typewriter.png",
+  src: "/story/typewriter.webp",
 
   sizes: "(min-width: 1024px) 54vw, 93vw",
   width: 1536,
