@@ -5,8 +5,9 @@ import dbConnection from "./db/index.js";
 
 dbConnection()
   .then(async () => {
-    // Start Worker after DB connection
-    await import("./queue/post.worker.js");
+    // Activate the BullMQ worker around scheduled jobs and immediate publishes.
+    const { startPostWorkerManager } = await import("./queue/postWorkerManager.js");
+    startPostWorkerManager();
 
     const PORT = process.env.PORT || 8000;
 
@@ -22,4 +23,3 @@ dbConnection()
   .catch((err) => {
     console.log("Error in DB connection:", err);
   });
-     

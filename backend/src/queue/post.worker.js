@@ -1,85 +1,67 @@
 import { Worker } from "bullmq";
 import connection from "./connection.js";
-
 import { Post } from "../models/post.model.js";
 import { LinkedInAccount } from "../models/linkedinAccount.model.js";
-
 import { publishToLinkedIn } from "../services/linkedin.service.js";
 
-const postWorker = new Worker(
-  "postQueue",
-  async (job) => {
-    const { postId, userId } = job.data;
+const processPost = async (job) => {
+  const { postId, userId } = job.data;
+  const post = await Post.findOneAndUpdate(
+    {
+      _id: postId,
+      user: userId,
+      $or: [
+        { status: { $in: ["draft", "failed"] } },
+        { status: "scheduled", scheduledAt: { $lte: new Date() } },
+      ],
+    },
+    { $set: { status: "publishing", errorMessage: null } },
+    { new: true }
+  );
 
-    const post = await Post.findById(postId);
+  if (!post) return { skipped: true };
 
-    if (!post) {
-      throw new Error("Post not found");
-    }
-
-    const linkedinAccount = await LinkedInAccount.findOne({
-      owner: userId,
-    });
-
-    if (!linkedinAccount) {
-      throw new Error("LinkedIn account not found");
-    }
-
-    if (!linkedinAccount.isConnected) {
-      throw new Error("LinkedIn account is disconnected");
-    }
-
-    if (new Date() > linkedinAccount.expiresAt) {
-      throw new Error("LinkedIn access token expired");
-    }
-
-    // Publishing started
-    post.status = "publishing";
-    post.errorMessage = null;
-
-    await post.save();
-
-    try {
-      const response = await publishToLinkedIn(
-        linkedinAccount.accessToken,
-        linkedinAccount.linkedinId,
-        post
-      );
-
-      post.status = "published";
-      post.linkedinPostId = response.id || null;
-      post.publishedAt = new Date();
-      post.errorMessage = null;
-
-      await post.save();
-
-      console.log("Post published successfully:", postId);
-
-      return response;
-    } catch (error) {
-      post.status = "failed";
-      post.errorMessage =
-        error.message || "Failed to publish post";
-
-      await post.save();
-
-      throw error;
-    }
-  },
-  {
-    connection,
+  let response;
+  try {
+    const account = await LinkedInAccount.findOne({ owner: userId });
+    if (!account?.isConnected) throw new Error("LinkedIn account is disconnected");
+    if (new Date() >= account.expiresAt) throw new Error("LinkedIn access token expired");
+    response = await publishToLinkedIn(account.accessToken, account.linkedinId, post);
+  } catch (error) {
+    await Post.updateOne(
+      { _id: postId, status: "publishing" },
+      { $set: { status: "failed", errorMessage: error.message || "Failed to publish post" } }
+    );
+    throw error;
   }
-);
 
-// BullMQ Events
+  await Post.updateOne(
+    { _id: postId, status: "publishing" },
+    { $set: {
+      status: "published",
+      linkedinPostId: response.id || null,
+      publishedAt: new Date(),
+      scheduledAt: null,
+      errorMessage: null,
+    } }
+  );
+  return response;
+};
 
-postWorker.on("completed", (job) => {
-  console.log(`Job ${job.id} completed successfully.`);
-});
-
-postWorker.on("failed", (job, err) => {
-  console.error(`Job ${job?.id} failed.`);
-  console.error(err.message);
-});
-
-export default postWorker;
+export const createPostWorker = ({ onActive, onSettled, onQuotaError }) => {
+  const worker = new Worker("postQueue", processPost, { connection });
+  worker.on("active", onActive);
+  worker.on("completed", onSettled);
+  worker.on("failed", (job, error) => {
+    console.error(`Post job ${job?.id} failed:`, error.message);
+    onSettled();
+  });
+  worker.on("error", (error) => {
+    if (/max requests limit exceeded/i.test(error.message)) {
+      onQuotaError(error);
+      return;
+    }
+    console.error("Post worker error:", error);
+  });
+  return worker;
+};

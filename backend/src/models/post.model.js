@@ -86,4 +86,6 @@ const postSchema = new Schema(
   }
 );
 
+postSchema.index({ status: 1, scheduledAt: 1 });
+
 export const Post = mongoose.model("Post", postSchema);

@@ -7,6 +7,7 @@ import {
   deleteFromCloudinary,
 } from "../utils/cloudinary.js";
 import postQueue from "../queue/post.queue.js";
+import { ensurePostWorker } from "../queue/postWorkerManager.js";
 
 //creating Post
 
@@ -275,10 +276,28 @@ const publishPost = asyncHandler(async (req, res) => {
     );
   }
 
+  if (post.status === "publishing") {
+    throw new ApiError(409, "Post publishing is already in progress");
+  }
+
   // Add publishing job to BullMQ
+  await ensurePostWorker();
+  const existingJob = await postQueue.getJob(post._id.toString());
+  if (existingJob) {
+    const state = await existingJob.getState();
+    if (state === "failed" || state === "completed") {
+      await existingJob.remove();
+    } else {
+      throw new ApiError(409, "Post is already queued for publishing");
+    }
+  }
   const job = await postQueue.add("publish-post", {
     postId: post._id.toString(),
     userId: req.user._id.toString(),
+  }, {
+    jobId: post._id.toString(),
+    removeOnComplete: true,
+    removeOnFail: true,
   });
 
   return res.status(200).json(

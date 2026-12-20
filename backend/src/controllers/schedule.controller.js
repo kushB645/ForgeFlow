@@ -4,6 +4,7 @@ import ApiResponse from "../utils/apiResponse.js";
 import { LinkedInAccount } from "../models/linkedinAccount.model.js";
 import { Post } from "../models/post.model.js";
 import postQueue from "../queue/post.queue.js";
+import { noteScheduledPost } from "../queue/postWorkerManager.js";
 
 const schedulePost = asyncHandler(async (req, res) => {
   // Get post id
@@ -100,6 +101,7 @@ const schedulePost = asyncHandler(async (req, res) => {
     post.scheduledAt = scheduleDate;
 
     await post.save();
+    noteScheduledPost(scheduleDate);
 
     return res
       .status(200)
@@ -142,14 +144,18 @@ const cancelScheduledPost = asyncHandler(async (req, res) => {
     await job.remove();
   }
 
-  post.status = "draft";
-  post.scheduledAt = null;
-
-  await post.save();
+  const cancelledPost = await Post.findOneAndUpdate(
+    { _id: post._id, status: "scheduled" },
+    { $set: { status: "draft", scheduledAt: null } },
+    { new: true }
+  );
+  if (!cancelledPost) {
+    throw new ApiError(409, "Publishing has already started");
+  }
 
   return res
     .status(200)
-    .json(new ApiResponse(200, post, "Scheduled post cancelled successfully"));
+    .json(new ApiResponse(200, cancelledPost, "Scheduled post cancelled successfully"));
 });
 
 const reschedulePost = asyncHandler(async (req, res) => {
@@ -259,6 +265,7 @@ const reschedulePost = asyncHandler(async (req, res) => {
     post.scheduledAt = scheduleDate;
 
     await post.save();
+    noteScheduledPost(scheduleDate);
 
     return res
       .status(200)
